@@ -1,0 +1,232 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400&family=Share+Tech+Mono&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 80 30% 4%;
+    --foreground: 80 30% 90%;
+
+    --card: 80 30% 5%;
+    --card-foreground: 80 30% 90%;
+
+    --popover: 80 30% 5%;
+    --popover-foreground: 80 30% 90%;
+
+    --primary: 72 65% 50%;
+    --primary-foreground: 80 30% 4%;
+
+    --secondary: 80 20% 8%;
+    --secondary-foreground: 80 30% 90%;
+
+    --muted: 80 20% 8%;
+    --muted-foreground: 80 25% 44%;
+
+    --accent: 72 65% 50%;
+    --accent-foreground: 80 30% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 80 30% 12%;
+    --input: 80 30% 12%;
+    --ring: 72 65% 50%;
+
+    --radius: 0rem;
+
+    --dim: 80 25% 21%;
+    --surface: 80 25% 7%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: "Bebas Neue", sans-serif;
+    line-height: 0.9;
+  }
+}
+
+@layer components {
+  .font-mono-tactical {
+    font-family: "Share Tech Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(184, 212, 46, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(184, 212, 46, 0.018) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .corner-brackets {
+    position: relative;
+  }
+  .corner-brackets::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid hsl(var(--dim));
+    border-left: 1px solid hsl(var(--dim));
+  }
+  .corner-brackets::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-bottom: 1px solid hsl(var(--dim));
+    border-right: 1px solid hsl(var(--dim));
+  }
+
+  .tactical-card {
+    @apply border border-border bg-card p-6 corner-brackets;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-mono-tactical px-6 py-3 text-sm
+      hover:brightness-110 active:scale-[0.97] transition-all duration-150;
+  }
+
+  .btn-unified {
+    @apply relative overflow-hidden
+      font-mono-tactical text-[11px] tracking-[.08em]
+      px-6 py-3
+      bg-primary text-primary-foreground
+      border border-primary
+      transition-all duration-300
+      hover:brightness-110 hover:shadow-[0_0_30px_rgba(184,212,46,0.45)]
+      active:scale-[0.97];
+  }
+
+  .btn-unified::before {
+    content: "";
+    @apply absolute inset-0
+      translate-x-[-100%] hover:translate-x-[100%]
+      transition-transform duration-500
+      bg-gradient-to-r from-transparent via-white/20 to-transparent
+      skew-x-12;
+  }
+
+  .btn-unified span {
+    @apply relative z-10 flex items-center gap-2;
+  }
+
+  .btn-unified span:last-child {
+    @apply transition-transform duration-300 group-hover:translate-x-1;
+  }
+
+  .btn-ghost {
+    @apply border border-border text-muted-foreground font-mono-tactical px-6 py-3 text-sm
+      hover:text-foreground hover:border-foreground/30 active:scale-[0.97] transition-all duration-150;
+  }
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+  .pulse-dot {
+    animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes radar-sweep {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .radar-sweep {
+    animation: radar-sweep 4s linear infinite;
+    transform-origin: center;
+  }
+
+  @keyframes radar-pulse-ring {
+    0% {
+      r: 3;
+      opacity: 0.8;
+      stroke-width: 1;
+    }
+    100% {
+      r: 60;
+      opacity: 0;
+      stroke-width: 0.3;
+    }
+  }
+  .radar-pulse-ring {
+    animation: radar-pulse-ring 2s ease-out infinite;
+  }
+  .radar-pulse-ring-2 {
+    animation: radar-pulse-ring 2s ease-out infinite 1s;
+  }
+
+  .ua-flag-line {
+    height: 2px;
+    opacity: 0.6;
+    background: linear-gradient(to right, #005bbb 50%, #ffd700 50%);
+  }
+}
+@layer components {
+  /* Базовая структура для анимации наполнения */
+  .btn-premium {
+    @apply relative overflow-hidden z-10 transition-all duration-500 ease-out border uppercase font-bebas tracking-wider;
+  }
+
+  .btn-premium::before {
+    content: "";
+    @apply absolute bottom-0 left-0 w-full h-0 transition-all duration-500 ease-out -z-10;
+  }
+
+  .btn-premium:hover::before {
+    @apply h-full;
+  }
+
+  /* Главная кнопка (Primary) */
+  .btn-primary-new {
+    @apply btn-premium border-primary text-primary px-10 py-4 text-2xl bg-transparent;
+  }
+
+  .btn-primary-new::before {
+    @apply bg-primary;
+  }
+
+  .btn-primary-new:hover {
+    @apply text-black scale-[1.02] shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)];
+  }
+
+  /* Прозрачная кнопка (Ghost) */
+  .btn-ghost-new {
+    @apply btn-premium border-white/20 text-white px-10 py-4 text-2xl bg-transparent;
+  }
+
+  .btn-ghost-new::before {
+    @apply bg-white;
+  }
+
+  .btn-ghost-new:hover {
+    @apply text-black scale-[1.02];
+  }
+}
