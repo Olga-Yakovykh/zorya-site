@@ -29,11 +29,10 @@ const Privacy = () => {
             <p className="font-mono-tactical text-[9px] text-primary mb-2 tracking-widest">01 //</p>
             <h2 className="font-bebas text-3xl text-foreground mb-4">{t('ЗАГАЛЬНІ ПОЛОЖЕННЯ', 'GENERAL PROVISIONS')}</h2>
             <div className="text-muted-foreground text-sm font-light leading-relaxed space-y-3 border-l-2 border-border pl-4">
-              <p>{t(
-                'Благодійний фонд «Зоря Перемоги» (ЄДРПОУ 45193047, далі — «Фонд») поважає вашу приватність та зобов'язується захищати персональні дані, які ви нам надаєте.',
-                'The Charitable Foundation "Zorya Peremohy" (EDRPOU 45193047, hereinafter "Foundation") respects your privacy and is committed to protecting the personal data you provide to us.'
-              )}</p>
-              <p>{t(
+<p>{t(
+  `Благодійний фонд «Зоря Перемоги» (ЄДРПОУ 45193047, далі — «Фонд») поважає вашу приватність та зобов'язується захищати персональні дані, які ви нам надаєте.`,
+  `The Charitable Foundation "Zorya Peremohy" (EDRPOU 45193047, hereinafter "Foundation") respects your privacy and is committed to protecting the personal data you provide to us.`
+)}</p>              <p>{t(
                 'Ця Політика конфіденційності описує, які дані ми збираємо, як їх використовуємо та захищаємо.',
                 'This Privacy Policy describes what data we collect, how we use it, and how we protect it.'
               )}</p>
