@@ -1,18 +1,22 @@
+import { HelmetProvider } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { DonateModalProvider, useDonateModal } from "@/contexts/DonateModalContext";
 import DonateModal from "@/components/DonateModal";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import Index from "./pages/Index";
-import Vehicles from "./pages/Vehicles";
-import About from "./pages/About";
-import HowItWorks from "./pages/HowItWorks";
-import Contacts from "./pages/Contacts";
-import NotFound from "./pages/NotFound";
+import CookieBanner from "@/components/CookieBanner";
+
+const Index = lazy(() => import("./pages/Index"));
+const Vehicles = lazy(() => import("./pages/Vehicles"));
+const About = lazy(() => import("./pages/About"));
+const HowItWorks = lazy(() => import("./pages/HowItWorks"));
+const Contacts = lazy(() => import("./pages/Contacts"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -29,21 +33,26 @@ const AppContent = () => {
   return (
     <>
       <Navigation />
-      <Routes>
-        <Route path="/" element={<Index />} />
-        <Route path="/vehicles" element={<Vehicles />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/how-it-works" element={<HowItWorks />} />
-        <Route path="/contacts" element={<Contacts />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/vehicles" element={<Vehicles />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/contacts" element={<Contacts />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
       <Footer />
       <DonateModal open={isOpen} onClose={closeDonate} />
+      <CookieBanner />
     </>
   );
 };
 
 const App = () => (
+  <HelmetProvider>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <LanguageProvider>
@@ -56,6 +65,7 @@ const App = () => (
       </LanguageProvider>
     </TooltipProvider>
   </QueryClientProvider>
+  </HelmetProvider>
 );
 
 export default App;

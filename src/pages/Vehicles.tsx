@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLang } from '@/contexts/LanguageContext';
 import ScrollReveal from '@/components/ScrollReveal';
 import { motion } from 'framer-motion';
@@ -179,14 +180,6 @@ const vehicleData: VehicleEntry[] = [
     specs: ['2006 рік', 'VIN: MMBCNK7406D007281', 'Реєстрація: Великобританія'],
     desc_ua: 'Транспортний засіб Mitsubishi L200, 2006 року випуску. Переданий військовослужбовцям НГУ «СПАРТАН».',
     images: ['79_spartan1.webp', '79_spartan2.webp']
-  },
-  {
-    id: 5,
-    model: 'Nissan X-Trail',
-    unit: 'БрАГ 28-ої ОМБР',
-    specs: ['2003 рік', 'VIN: JN1TENT30U0053002', 'Реєстрація: Німеччина'],
-    desc_ua: 'Транспортний засіб Nissan X-Trail, 2003 року випуску. Переданий військовослужбовцям бригадної артилерійської групи 28-ої ОМБР.',
-    images: ['28_nissan.webp']
   },
   {
     id: 6,
@@ -448,6 +441,13 @@ const vehicleData: VehicleEntry[] = [
   ],
   desc_ua: 'Позашляховик ВАЗ-2121 Niva переданий військовослужбовцям для виконання бойових завдань. Використовується для пересування в умовах бездоріжжя та оперативних виїздів.',
   images: ['niva79.webp']
+}, {
+  id: 5,
+  model: 'Nissan X-Trail',
+  unit: 'БрАГ 28-ої ОМБР',
+  specs: ['2003 рік', 'VIN: JN1TENT30U0053002', 'Реєстрація: Німеччина'],
+  desc_ua: 'Транспортний засіб Nissan X-Trail, 2003 року випуску. Переданий військовослужбовцям бригадної артилерійської групи 28-ої ОМБР.',
+  images: ['28_nissan.webp']
 }
 ];
 
@@ -552,7 +552,7 @@ const SwipeHint = ({ visible }: { visible: boolean }) => (
 const Carousel = ({ images, alt, isLot = false, lotCount }: CarouselProps) => {
   const [idx, setIdx] = useState(0);
   const [hintVisible, setHintVisible] = useState(true);
-  const [unlockedSlides, setUnlockedSlides] = useState<Set<number>>(new Set([0, 1]));
+  const [unlockedSlides, setUnlockedSlides] = useState<Set<number>>(new Set(images.map((_: string, i: number) => i)));
   const total = images.length;
 
   useEffect(() => {
@@ -693,6 +693,12 @@ const Vehicles = () => {
 
   return (
     <div className="pt-14 bg-background">
+      <Helmet>
+        <title>{t('Передані авто — Зоря Перемоги', 'Delivered Vehicles — Zorya Peremohy')}</title>
+        <meta name="description" content={t('36+ автомобілів 4×4 переданих підрозділам ЗСУ фондом Зоря Перемоги. Toyota Hilux, Mitsubishi, Nissan, Ford та інші.', '36+ 4x4 vehicles delivered to UAF units by Zorya Peremohy Foundation. Toyota Hilux, Mitsubishi, Nissan, Ford and more.')} />
+        <meta property="og:title" content={t('Передані авто — Зоря Перемоги', 'Delivered Vehicles — Zorya Peremohy')} />
+        <meta property="og:url" content="https://www.zorya.od.ua/vehicles" />
+      </Helmet>
 
       {/* Header */}
       <section className="bg-card py-16 border-b border-border grid-overlay">

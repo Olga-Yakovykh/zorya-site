@@ -1,0 +1,17 @@
+{
+  "name": "Зоря Перемоги — Благодійний фонд",
+  "short_name": "Зоря Перемоги",
+  "description": "Благодійний фонд забезпечення ЗСУ позашляховиками 4×4",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f05",
+  "theme_color": "#b8d42e",
+  "lang": "uk",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

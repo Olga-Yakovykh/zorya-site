@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async';
 import { useLang } from '@/contexts/LanguageContext';
 import { useDonateModal } from '@/contexts/DonateModalContext';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -12,6 +13,12 @@ const HowItWorks = () => {
 
   return (
     <div className="pt-14">
+      <Helmet>
+        <title>{t('Як це працює — Зоря Перемоги', 'How It Works — Zorya Peremohy')}</title>
+        <meta name="description" content={t('Від донату до фронту: як фонд Зоря Перемоги збирає кошти, знаходить авто в Європі, готує та передає ЗСУ.', 'From donation to frontline: how Zorya Peremohy Foundation raises funds, sources vehicles in Europe, and delivers them to the UAF.')} />
+        <meta property="og:title" content={t('Як це працює — Зоря Перемоги', 'How It Works — Zorya Peremohy')} />
+        <meta property="og:url" content="https://www.zorya.od.ua/how-it-works" />
+      </Helmet>
 
       {/* ═══ CINEMATIC HERO ═══ */}
       <section className="relative h-[70vh] min-h-[480px] overflow-hidden">
@@ -92,7 +99,7 @@ const HowItWorks = () => {
 
             <ScrollReveal delay={0.2}>
               <div className="relative overflow-hidden corner-brackets">
-                <img src="/cash.webp" alt="Збір коштів" className="w-full h-[360px] object-cover saturate-[0.4]" />
+                <img src="/cash.webp" alt="Збір коштів для ЗСУ" loading="lazy" decoding="async" className="w-full h-[360px] object-cover saturate-[0.4]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 font-mono-tactical text-[9px] text-primary">
                   // {t('ПЕРЕКАЗ КОШТІВ', 'FUNDS TRANSFER')}
@@ -109,7 +116,7 @@ const HowItWorks = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <ScrollReveal className="order-2 lg:order-1">
               <div className="relative overflow-hidden corner-brackets">
-                <img src="/search.webp" alt="Пошук авто" className="w-full h-[360px] object-cover saturate-[0.4]" />
+                <img src="/search.webp" alt="Пошук авто в Європі для ЗСУ" loading="lazy" decoding="async" className="w-full h-[360px] object-cover saturate-[0.4]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 font-mono-tactical text-[9px] text-primary">
                   // {t('ГЕОГРАФІЯ: УСЯ ЄВРОПА', 'GEOGRAPHY: ALL EUROPE')}
@@ -122,7 +129,7 @@ const HowItWorks = () => {
                 {t('РОЗДІЛ', 'CHAPTER')} 02 //
               </span>
               <h2 className="font-bebas text-[clamp(36px,8vw,72px)] leading-[0.85] mt-2 mb-6">
-                <span className="text-foreground block">{t('ПОШУК', 'VEHICLE')}</span>
+                <span className="text-foreground block">{t('ПОШУК', 'SEARCH')}</span>
                 <span className="text-primary block">{t('БЕЗ КОРДОНІВ', 'WITHOUT BORDERS')}</span>
               </h2>
               <div className="border-l-[3px] border-l-primary pl-6 space-y-4">
@@ -180,7 +187,7 @@ const HowItWorks = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <ScrollReveal delay={0.1}>
               <div className="relative overflow-hidden corner-brackets h-[340px]">
-                <img src="/repair.webp" alt="" className="w-full h-full object-cover saturate-[0.4]" />
+                <img src="/repair.webp" alt="Технічна підготовка автомобіля — сервіс і ремонт перед відправкою на фронт" loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.4]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 p-6">
                   <span className="font-mono-tactical text-[9px] text-primary block mb-2">// {t('ПОВНЕ ТО', 'FULL SERVICE')}</span>
@@ -197,7 +204,7 @@ const HowItWorks = () => {
 
             <ScrollReveal delay={0.2}>
               <div className="relative overflow-hidden corner-brackets h-[340px]">
-                <img src="/paint.webp" alt="" className="w-full h-full object-cover saturate-[0.4]" />
+                <img src="/paint.webp" alt="Камуфляжне фарбування автомобіля — мультикам або матовий зелений" loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.4]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 p-6">
                   <span className="font-mono-tactical text-[9px] text-primary block mb-2">// {t('КАМУФЛЯЖ', 'CAMOUFLAGE')}</span>
@@ -240,8 +247,8 @@ const HowItWorks = () => {
                 {t('РОЗДІЛ', 'CHAPTER')} 04 //
               </span>
               <h2 className="font-bebas text-[clamp(36px,8vw,72px)] leading-[0.85] mt-2 mb-6">
-                <span className="text-foreground block">{t('ПЕРЕДАЧА', 'FRONTLINE')}</span>
-                <span className="text-primary block">{t('НА ФРОНТ', 'DELIVERY')}</span>
+                <span className="text-foreground block">{t('ПЕРЕДАЧА', 'DELIVERY')}</span>
+                <span className="text-primary block">{t('НА ФРОНТ', 'TO FRONTLINE')}</span>
               </h2>
               <div className="border-l-[3px] border-l-primary pl-6 space-y-4">
                 <p className="text-foreground text-sm md:text-base font-light leading-relaxed">
@@ -261,7 +268,7 @@ const HowItWorks = () => {
 
             <ScrollReveal delay={0.2}>
               <div className="relative overflow-hidden corner-brackets">
-                <img src="/frontline.webp" alt="Передача на фронт" className="w-full h-[400px] object-cover saturate-[0.5]" />
+                <img src="/frontline.webp" alt="Передача автомобіля на фронт — волонтери фонду Зоря Перемоги" loading="lazy" decoding="async" className="w-full h-[400px] object-cover saturate-[0.5]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 font-mono-tactical text-[9px] text-primary">
                   // {t('ПЕРЕДАЧА · ФРОНТ', 'HANDOVER · FRONTLINE')}
@@ -373,7 +380,7 @@ const HowItWorks = () => {
               <span className="text-foreground block">{t('КОЖНЕ АВТО', 'EVERY VEHICLE')}</span>
               <span className="text-primary block">{t('РЯТУЄ ЖИТТЯ', 'SAVES LIVES')}</span>
             </h2>
-            <button onClick={openDonate} className="btn-unified text-base px-10 py-4">
+            <button onClick={openDonate} className="btn-unified">
               {t('ЗАДОНАТИТИ ЗАРАЗ →', 'DONATE NOW →')}
             </button>
           </ScrollReveal>

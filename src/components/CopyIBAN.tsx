@@ -11,9 +11,6 @@ export interface BankAccount {
   bankName?: string;
   swift?: string;
   bankAddr?: string;
-  corrBank?: string;
-  corrSwift?: string;
-  corrAcc?: string;
   purpose?: string;
 }
 
@@ -27,42 +24,36 @@ export const bankData: BankAccount[] = [
     purpose: 'Надання благодійної допомоги'
   },
   { 
-    currency: 'USD', 
-    iban: 'UA023052990000026006044922798', 
+    currency: 'USD',
+    iban: 'UA023052990000026006044922798',
     flag: '🇺🇸',
-    recipient: 'CHARITY FOUNDATION VICTORY STAR',
+    recipient: 'CF VICTORY STAR',
     recipientAddr: '6/3 PIROGOVSKA STR., ODESA, 65044, UKRAINE',
-    bankName: 'JSC CB "PRIVATBANK"',
+    bankName: 'JSC CB PRIVATBANK',
     swift: 'PBANUA2X',
     bankAddr: '1D HRUSHEVSKOHO STR., KYIV, 01001, UKRAINE',
-    corrBank: 'JP Morgan Chase Bank, New York, USA',
-    corrSwift: 'CHASUS33',
-    corrAcc: '001-1-000080',
     purpose: 'Charitable assistance'
   },
-  { 
-    currency: 'EUR', 
-    iban: 'UA813052990000026000004922660', 
+  {
+    currency: 'EUR',
+    iban: 'UA813052990000026000004922660',
     flag: '🇪🇺',
-    recipient: 'CHARITY FOUNDATION VICTORY STAR',
+    recipient: 'CF VICTORY STAR',
     recipientAddr: '6/3 PIROGOVSKA STR., ODESA, 65044, UKRAINE',
-    bankName: 'JSC CB "PRIVATBANK"',
+    bankName: 'JSC CB PRIVATBANK',
     swift: 'PBANUA2X',
     bankAddr: '1D HRUSHEVSKOHO STR., KYIV, 01001, UKRAINE',
     purpose: 'Charitable assistance'
   },
-  { 
-    currency: 'GBP', 
-    iban: 'UA403052990000026007014916391', 
+  {
+    currency: 'GBP',
+    iban: 'UA403052990000026007014916391',
     flag: '🇬🇧',
-    recipient: 'CHARITY FOUNDATION VICTORY STAR',
+    recipient: 'CF VICTORY STAR',
     recipientAddr: '6/3 PIROGOVSKA STR., ODESA, 65044, UKRAINE',
-    bankName: 'JSC CB "PRIVATBANK"',
+    bankName: 'JSC CB PRIVATBANK',
     swift: 'PBANUA2X',
     bankAddr: '1D HRUSHEVSKOHO STR., KYIV, 01001, UKRAINE',
-    corrBank: 'J P Morgan Chase Bank, Bournemouth, UK',
-    corrSwift: 'CHASGB2L',
-    corrAcc: '24549501 SORT CODE 609242',
     purpose: 'Charitable assistance'
   },
 ];

@@ -13,6 +13,7 @@ const Footer = () => {
     { to: '/about', label: t('Про фонд', 'About') },
     { to: '/how-it-works', label: t('Як це працює', 'How It Works') },
     { to: '/contacts', label: t('Контакти', 'Contacts') },
+    { to: '/privacy', label: t('Політика конфіденційності', 'Privacy Policy') },
   ];
 
   const newLocal = <div className="flex items-center gap-2 mb-3">

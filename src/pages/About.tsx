@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLang } from '@/contexts/LanguageContext';
 import { useDonateModal } from '@/contexts/DonateModalContext';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -18,12 +19,11 @@ const About = () => {
   const autoPlayRef = useRef();
 
   const units = [
-    '167-ма ОБТрО ЗСУ', '28-ма ОМБР', '37-ма ОБМП', 'НГУ «СПАРТАН»', 'БрАГ 28-ої ОМБР',
-    'ДПСУ', '36-та ОБМП', '35-та ОБМП', 'Полк імені Кастуся Калиновського', 'НГУ «АЗОВ»',
-    '12-та бригада Армійської Авіації', '23-тя ОМБр', '47-ма ОМБр', '36-та ОБрМП',
-    '32-га ОАБр', '35-та ОБрМП', '1-й ОПВЗ', '79-та ОДШБр', '57-ма ОМПБр',
-    '3-тя БрОП «Спартан»', 'Спецпідрозділ «Тимур» ГУР МОУ', '39-та ОББпС (19 АК)',
-    '137-ма ОБ МП', 'ЗСУ' 
+  '167-ма ОБТрО ЗСУ', '28-ма ОМБР', '37-ма ОБМП', 'НГУ «СПАРТАН»', 'БрАГ 28-ої ОМБР',
+  'ДПСУ', '36-та ОБМП', '35-та ОБМП', 'Полк імені Кастуся Калиновського', 'НГУ «АЗОВ»',
+  '12-та бригада Армійської Авіації', '23-тя ОМБр', '47-ма ОМБр', '36-та ОБрМП',
+  '32-га ОАБр', '35-та ОБрМП', '1-й ОПВЗ', '79-та ОДШБр', '57-ма ОМПБр',
+  '3-тя БрОП «Спартан»', 'Спецпідрозділ «Тимур» ГУР МОУ', '39-та ОББпС (19 АК)',
   ];
 
   const categories = [
@@ -105,13 +105,21 @@ const About = () => {
 
   return (
     <div className="pt-14">
+      <Helmet>
+        <title>{t('Про фонд — Зоря Перемоги', 'About — Zorya Peremohy')}</title>
+        <meta name="description" content={t('Благодійний фонд «Зоря Перемоги» — троє засновників з Одеси, які з лютого 2022 забезпечують ЗСУ позашляховиками 4×4. ЄДРПОУ 45193047.', 'Zorya Peremohy Charitable Foundation — three founders from Odesa providing 4x4 vehicles to the Ukrainian Armed Forces since February 2022.')} />
+        <meta property="og:title" content={t('Про фонд — Зоря Перемоги', 'About — Zorya Peremohy')} />
+        <meta property="og:url" content="https://www.zorya.od.ua/about" />
+      </Helmet>
+
       {/* ═══ CINEMATIC HERO ═══ */}
       <section className="relative h-[60vh] md:h-[75vh] min-h-[420px] overflow-hidden border-b border-border">
         <picture className="absolute inset-0 w-full h-full">
           <source media="(min-width: 768px)" srcSet="/banner_desc.webp" />
-          <img 
-            src="/banner.webp" 
-            alt="Founders" 
+          <img
+            src="/banner.webp"
+            alt="Засновники фонду Зоря Перемоги"
+            fetchPriority="high"
             className="absolute inset-0 w-full h-full object-cover object-top md:object-center saturate-[0.5] brightness-[0.8] transition-all duration-1000"
           />
         </picture>
@@ -168,7 +176,7 @@ const About = () => {
             </ScrollReveal>
             <ScrollReveal delay={0.15}>
               <div className="relative overflow-hidden border border-white/10 shadow-2xl">
-                <img src="/first_wheakle.webp" alt="Odesa 2022" className="w-full h-[320px] md:h-[420px] object-cover saturate-[0.6] brightness-[0.9]" />
+                <img src="/first_wheakle.webp" alt="Одеса, лютий 2022 — перший виїзд фонду Зоря Перемоги" loading="lazy" decoding="async" className="w-full h-[320px] md:h-[420px] object-cover saturate-[0.6] brightness-[0.9]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                 <span className="absolute bottom-4 left-4 font-mono-tactical text-[9px] text-primary uppercase">// {t('ОДЕСА, ЛЮТИЙ 2022', 'ODESA, FEBRUARY 2022')}</span>
               </div>
@@ -195,7 +203,7 @@ const About = () => {
                 desc: t('Досвідчений волонтер із багаторічним стажем. Опікується тваринами у найгарячіших точках.', 'Experienced volunteer caring for animals in the hottest spots.'),
                 image: '/zoya.webp',
                 code: 'FOUNDER_01 // CEO',
-                quote: t('«Кожне авто — це не залізо. Це шанс повернутися додому.»', '"Every vehicle is not just metal."'),
+                quote: t('«Кожне авто — це не залізо. Це шанс повернутися додому.»', '"Every vehicle is not just metal. It\'s a chance to come home."'),
               },
               {
                 name: t('Олександр Тамбовцев', 'Oleksandr Tambovtsev'),
@@ -203,7 +211,7 @@ const About = () => {
                 desc: t('Відповідає за адміністративну роботу та технічную підготовку.', 'Responsible for administrative work and technical prep.'),
                 image: '/tam.webp',
                 code: 'FOUNDER_02 // OPS & TECH',
-                quote: t('«Ми перевіряємо кожне авто так, ніби самі на ньому поїдемо.»', '"We check every car as if we were going to drive it ourselves."'),
+                quote: t('«Ми перевіряємо кожне авто і додатково тестуємо при доставці»', '"We check every car as if we were going to drive it ourselves."'),
               },
               {
                 name: t('Євген Якових', 'Yevhen Yakovych'),
@@ -219,7 +227,7 @@ const About = () => {
                   <div className="absolute top-0 left-0 w-full h-[3px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
                   <span className="font-mono-tactical text-[9px] text-muted-foreground mb-4">{f.code}</span>
                   <div className="relative w-full aspect-[4/5] bg-secondary border border-white/5 mb-6 overflow-hidden">
-                    <img src={f.image} alt={f.name} className="w-full h-full object-cover saturate-[0.5] brightness-[0.8]" />
+                    <img src={f.image} alt={f.name} loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.5] brightness-[0.8]" />
                   </div>
                   <h3 className="font-bebas text-2xl text-foreground uppercase tracking-wide">{f.name}</h3>
                   <span className="font-mono-tactical text-[10px] text-primary block mt-1 mb-4 uppercase">{f.role}</span>
@@ -321,7 +329,7 @@ const About = () => {
       {/* Кнопка внизу */}
     <div className="mt-16 text-center">
 <a 
-  href="https://facebook.com/your_page" 
+  href="https://www.facebook.com/ZoryaPeremogi23" 
   target="_blank" 
   rel="noopener noreferrer" 
   className="
@@ -363,7 +371,7 @@ const About = () => {
               <ScrollReveal key={i} delay={i * 0.1}>
                 <div className="group relative border border-white/5 bg-secondary/5 p-2">
                   <div className="relative h-[220px] overflow-hidden" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%)' }}>
-                    <img src={v.img} alt={v.country} className="w-full h-full object-cover saturate-[0.5] brightness-[0.8] group-hover:saturate-100 group-hover:scale-105 transition-all duration-700" />
+                    <img src={v.img} alt={v.country} loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.5] brightness-[0.8] group-hover:saturate-100 group-hover:scale-105 transition-all duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 font-bebas text-6xl text-white/10">{v.code}</span>
                     <div className="absolute top-4 right-4 w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(var(--primary-rgb),0.8)]" />
@@ -431,7 +439,7 @@ const About = () => {
                 <div className="tactical-card group bg-secondary/10 border border-white/10 hover:border-primary/30 p-6 flex flex-col h-full relative overflow-hidden transition-colors duration-500">
                   <div className="absolute top-0 left-0 w-full h-[3px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
                   <div className="aspect-[16/10] overflow-hidden mb-6 relative border border-white/5">
-                    <img src={v.img} alt={v.name} className="w-full h-full object-cover saturate-[0.5] brightness-[0.8] group-hover:saturate-100 group-hover:brightness-100 group-hover:scale-105 transition-all duration-700" />
+                    <img src={v.img} alt={v.name} loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.5] brightness-[0.8] group-hover:saturate-100 group-hover:brightness-100 group-hover:scale-105 transition-all duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                   </div>
                   <h3 className="font-bebas text-2xl text-foreground mb-1 uppercase tracking-tight">{v.name}</h3>

@@ -9,10 +9,9 @@ interface DonateModalProps {
   onClose: () => void;
 }
 
-// Компонент рядка: якщо значення (value) порожнє, він просто не покажеться
 const CopyRow = ({ label, value }: { label: string; value?: string }) => {
   const [copied, setCopied] = useState(false);
-  if (!value) return null; // Це виправляє "порожні місця"
+  if (!value) return null;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(value);
@@ -21,11 +20,12 @@ const CopyRow = ({ label, value }: { label: string; value?: string }) => {
   };
 
   return (
-    <div className="flex items-center justify-between gap-2 py-1.5 border-b border-white/5 last:border-0">
-      <span className="font-mono-tactical text-[10px] text-muted-foreground uppercase">
-        {label}: <span className="text-foreground ml-1">{value}</span>
-      </span>
-      <button onClick={handleCopy} className="shrink-0 text-muted-foreground hover:text-primary transition-colors p-1">
+    <div className="flex items-start justify-between gap-3 py-2 border-b border-white/5 last:border-0">
+      <div className="min-w-0">
+        <p className="font-mono-tactical text-[9px] text-muted-foreground uppercase tracking-widest mb-0.5">{label}</p>
+        <p className="font-mono-tactical text-[11px] text-foreground break-all">{value}</p>
+      </div>
+      <button onClick={handleCopy} className="shrink-0 mt-3 text-muted-foreground hover:text-primary transition-colors p-1">
         {copied ? <Check size={12} className="text-primary" /> : <Copy size={12} />}
       </button>
     </div>
@@ -60,6 +60,8 @@ const DonateModal = ({ open, onClose }: DonateModalProps) => {
 
   if (!active) return null;
 
+  const isUah = active.currency === 'UAH';
+
   return (
     <AnimatePresence>
       {open && (
@@ -72,97 +74,106 @@ const DonateModal = ({ open, onClose }: DonateModalProps) => {
           <div className="absolute inset-0 bg-black/60 backdrop-blur-xl" onClick={onClose} />
 
           <motion.div
-            className="relative w-full max-w-[500px] bg-card border border-border corner-brackets p-6 sm:p-8 z-10"
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            className="relative w-full max-w-[480px] bg-background border border-border z-10 overflow-y-auto max-h-[90vh]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           >
-            <button onClick={onClose} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground">
-              <X size={20} />
-            </button>
-
-            <span className="font-mono-tactical text-[10px] text-primary block mb-1 uppercase tracking-widest">
-              // {t('Оберіть валюту', 'Select currency')}
-            </span>
-            <h2 className="font-bebas text-[42px] text-foreground leading-none mb-6">
-              {t('ЗАДОНАТИТИ', 'DONATE')}
-            </h2>
-
-            {/* Валюти (Tabs) */}
-            <div className="grid grid-cols-4 gap-1 mb-6">
-              {bankData.map((b, i) => (
-                <button
-                  key={b.currency}
-                  onClick={() => { setActiveTab(i); setCopiedIban(false); }}
-                  className={`font-mono-tactical text-[11px] py-2.5 border transition-all ${
-                    i === activeTab
-                      ? 'bg-primary text-primary-foreground border-primary font-bold'
-                      : 'border-border text-muted-foreground hover:border-primary/50'
-                  }`}
-                >
-                  {b.currency}
-                </button>
-              ))}
-            </div>
-
-            {/* IBAN */}
-            <div className="mb-4">
-              <div className="bg-muted/20 p-4 border border-dashed border-border mb-3">
-                <p className="font-mono-tactical text-[14px] text-foreground text-center break-all">
-                  {active.iban}
+            {/* Header */}
+            <div className="flex items-start justify-between p-6 border-b border-border">
+              <div>
+                <p className="font-mono-tactical text-[9px] text-primary tracking-widest uppercase mb-1">
+                  // {t('РЕКВІЗИТИ ДЛЯ ПЕРЕКАЗУ', 'BANK DETAILS')}
                 </p>
+                <h2 className="font-bebas text-[36px] text-foreground leading-none">
+                  {t('ЗАДОНАТИТИ', 'DONATE')}
+                </h2>
               </div>
-              <button
-                onClick={handleCopyIban}
-                className={`w-full font-mono-tactical text-[12px] py-3 transition-all ${
-                  copiedIban ? 'bg-green-500/20 text-green-500 border border-green-500' : 'bg-primary text-primary-foreground'
-                }`}
-              >
-                {copiedIban ? t('✓ СКОПІЙОВАНО!', '✓ COPIED!') : t('КОПІЮВАТИ IBAN', 'COPY IBAN')}
+              <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors mt-1">
+                <X size={18} />
               </button>
             </div>
 
-            <div className="border-t border-border/30 my-6" />
+            <div className="p-6 space-y-5">
+              {/* Валюти */}
+              <div className="grid grid-cols-4 gap-1">
+                {bankData.map((b, i) => (
+                  <button
+                    key={b.currency}
+                    onClick={() => { setActiveTab(i); setCopiedIban(false); }}
+                    className={`font-mono-tactical text-[11px] py-2.5 border transition-all uppercase ${
+                      i === activeTab
+                        ? 'bg-primary text-black border-primary'
+                        : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground'
+                    }`}
+                  >
+                    {b.flag} {b.currency}
+                  </button>
+                ))}
+              </div>
 
-            {/* Секція реквізитів */}
-            <div className="space-y-0.5">
-              <span className="font-mono-tactical text-[9px] text-primary block mb-3 uppercase tracking-tighter">
-                // {active.currency === 'UAH' ? t('Реквізити', 'Details') : 'International Details'}
-              </span>
+              {/* IBAN */}
+              <div className="bg-secondary/20 border border-white/10 p-4">
+                <p className="font-mono-tactical text-[9px] text-muted-foreground uppercase tracking-widest mb-2">IBAN</p>
+                <p className="font-mono-tactical text-[13px] text-foreground break-all text-center mb-3">
+                  {active.iban}
+                </p>
+                <button
+                  onClick={handleCopyIban}
+                  className={`btn-unified w-full transition-all ${copiedIban ? 'opacity-60' : ''}`}
+                >
+                  {copiedIban
+                    ? t('✓ СКОПІЙОВАНО', '✓ COPIED')
+                    : t('КОПІЮВАТИ IBAN →', 'COPY IBAN →')}
+                </button>
+              </div>
 
-              {/* Універсальні рядки: виведуть дані тільки якщо вони є в bankData */}
-              <CopyRow label={t('ОТРИМУВАЧ', 'RECIPIENT')} value={active.currency === 'UAH' ? "БФ ЗОРЯ ПЕРЕМОГИ" : "CF VICTORY STAR"} />
-              
-              {/* Тут логіка: якщо UAH - пишемо ЄДРПОУ, якщо інше - SWIFT (якщо він є в даних) */}
-              {active.currency === 'UAH' ? (
-                <CopyRow label="ЄДРПОУ" value="45193047" />
-              ) : (
-                // @ts-ignore (якщо ти не додав swift в інтерфейс)
-                <CopyRow label="SWIFT" value={active.swift || "PBANUA2X"} />
-              )}
+              {/* Реквізити */}
+              <div>
+                <p className="font-mono-tactical text-[9px] text-primary uppercase tracking-widest mb-3">
+                  // {isUah ? t('РЕКВІЗИТИ', 'DETAILS') : t('МІЖНАРОДНІ РЕКВІЗИТИ', 'INTERNATIONAL DETAILS')}
+                </p>
+                <div className="border border-white/5 bg-secondary/10 px-4">
+                  <CopyRow label={t('ОТРИМУВАЧ', 'RECIPIENT')} value={active.recipient} />
+                  {isUah
+                    ? <CopyRow label="ЄДРПОУ" value="45193047" />
+                    : <CopyRow label="SWIFT" value={active.swift} />
+                  }
+                  <CopyRow label={t('БАНК', 'BANK')} value={active.bankName} />
+                  {active.bankAddr && <CopyRow label={t('АДРЕСА БАНКУ', 'BANK ADDRESS')} value={active.bankAddr} />}
+                  {active.recipientAddr && <CopyRow label={t('АДРЕСА ОТРИМУВАЧА', 'RECIPIENT ADDRESS')} value={active.recipientAddr} />}
+                  {active.corrBank && <CopyRow label={t('БАНК-КОРЕСПОНДЕНТ', 'CORRESPONDENT BANK')} value={active.corrBank} />}
+                  {active.corrSwift && <CopyRow label="CORR. SWIFT" value={active.corrSwift} />}
+                  {active.corrAcc && <CopyRow label={t('РАХУНОК КОРЕСПОНДЕНТА', 'CORR. ACCOUNT')} value={active.corrAcc} />}
+                  <CopyRow label={t('ПРИЗНАЧЕННЯ', 'PURPOSE')} value={active.purpose} />
+                </div>
+              </div>
 
-              <CopyRow label={t('БАНК', 'BANK')} value={active.currency === 'UAH' ? "АТ КБ ПРИВАТБАНК" : "JSC CB PRIVATBANK"} />
-              <CopyRow label={t('ПРИЗНАЧЕННЯ', 'PURPOSE')} value={active.currency === 'UAH' ? "Благодійна допомога" : "Charitable assistance"} />
-              
-              {/* Додаткові поля, які ми раніше прибрали, тепер не будуть створювати порожні рядки */}
-              {/* @ts-ignore */}
-              <CopyRow label="RECIPIENT ADDR" value={active.recipientAddr} />
-              {/* @ts-ignore */}
-              <CopyRow label="BANK ADDR" value={active.bankAddr} />
-            </div>
-
-            <div className="border-t border-border/30 my-6" />
-
-            <p className="font-mono-tactical text-[9px] text-muted-foreground italic mb-6 opacity-60">
-              {t(
-                'Після переказу ви отримаєте фотозвіт про передачу авто',
-                'After the transfer you will receive a photo report'
-              )}
-            </p>
-
-            <div className="flex gap-2">
-              <a href="https://t.me/yourlink" target="_blank" className="flex-1 text-center font-mono-tactical text-[10px] border border-border py-2 hover:bg-white/5 transition-colors uppercase">Telegram</a>
-              <a href="https://wa.me/380662873843" target="_blank" className="flex-1 text-center font-mono-tactical text-[10px] border border-border py-2 hover:bg-white/5 transition-colors uppercase">WhatsApp</a>
+              {/* Контакти */}
+              <div className="border-t border-border/30 pt-4">
+                <p className="font-mono-tactical text-[9px] text-muted-foreground uppercase tracking-widest mb-3">
+                  // {t('ЗВ\'ЯЖІТЬСЯ З НАМИ', 'CONTACT US')}
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href="https://t.me/+380662873843"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-unified text-center"
+                  >
+                    Telegram →
+                  </a>
+                  <a
+                    href="https://wa.me/380662873843"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-unified text-center"
+                  >
+                    WhatsApp →
+                  </a>
+                </div>
+              </div>
             </div>
           </motion.div>
         </motion.div>

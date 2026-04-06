@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLang } from '@/contexts/LanguageContext';
 import { useDonateModal } from '@/contexts/DonateModalContext';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -6,10 +7,10 @@ import RadarSVG from '@/components/RadarSVG';
 import AnimatedCounter from '@/components/AnimatedCounter';
 import TextScramble from '@/components/TextScramble';
 const heroImg = '/hero-vehicle.jpg';
-import photoMedicine from '@/assets/medicine.webp';
-import photoEquipment from '@/assets/equipment.webp';
-import photoAnimalAid from '@/assets/zoo.webp';
-import photoHumanitarian from '@/assets/weels.webp';
+const photoMedicine = '/medicine.webp';
+const photoEquipment = '/equipment.webp';
+const photoAnimalAid = '/zoo.webp';
+const photoHumanitarian = '/weels.webp';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Facebook } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -25,14 +26,19 @@ const Index = () => {
 
   return (
     <div className="bg-background text-foreground selection:bg-primary selection:text-black">
-      
+      <Helmet>
+        <title>{t('Зоря Перемоги — Благодійний фонд | Авто для ЗСУ', 'Zorya Peremohy — Charity Fund | Vehicles for UAF')}</title>
+        <meta name="description" content={t('Благодійний фонд «Зоря Перемоги» — системне забезпечення ЗСУ позашляховиками 4×4. Передано 36+ авто. Одеса, Україна.', 'Zorya Peremohy Charity Foundation — providing 4x4 vehicles to the Ukrainian Armed Forces. 36+ vehicles delivered. Odesa, Ukraine.')} />
+        <meta property="og:url" content="https://www.zorya.od.ua/" />
+      </Helmet>
+
       {/* ── HERO SECTION ── */}
       <section className="relative min-h-[85vh] flex items-center grid-overlay overflow-hidden">
         <div className="absolute right-0 top-0 w-full md:w-[40%] h-full">
-          <img 
-            src={heroImg} 
-            alt="" 
-            className="w-full h-full object-cover opacity-[0.15] saturate-[0.3]" 
+          <img
+            src={heroImg}
+            alt="Благодійний фонд Зоря Перемоги — позашляховики 4x4 для ЗСУ"
+            className="w-full h-full object-cover opacity-[0.15] saturate-[0.3]"
           />
         </div>
 
@@ -87,10 +93,8 @@ const Index = () => {
 
           <ScrollReveal delay={0.3}>
             <div className="flex gap-3 flex-wrap">
-              <button onClick={openDonate} className="relative overflow-hidden font-mono-tactical text-[11px] tracking-[.08em] px-6 py-3 bg-primary text-black border border-primary transition-all duration-300 group hover:shadow-[0_0_30px_rgba(184,212,46,0.4)] active:scale-[0.97] inline-flex items-center gap-2">
-                <span className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12" />
-                <span className="relative z-10">{t('ЗАДОНАТИТИ', 'DONATE')}</span>
-                <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">→</span>
+              <button onClick={openDonate} className="btn-unified">
+                {t('ЗАДОНАТИТИ →', 'DONATE →')}
               </button>
 
               <Link to="/about" className="relative overflow-hidden font-mono-tactical text-[11px] tracking-[.08em] px-6 py-3 bg-transparent text-muted-foreground border border-border transition-all duration-300 group hover:border-primary/50 hover:text-foreground active:scale-[0.97]">
@@ -160,7 +164,7 @@ const Index = () => {
             </span>
           </div>
           <h2 className="font-bebas text-[clamp(40px,8vw,64px)] leading-[0.85] uppercase">
-            <span className="text-foreground block">{t('АВТО НА ФРОНТІ —', 'CARS AT WAR —')}</span>
+            <span className="text-foreground block">{t('АВТО НА ФРОНТІ —', 'VEHICLES AT WAR —')}</span>
             <span className="text-primary">{t('ЦЕ РОЗХІДНИК', 'ARE CONSUMABLES')}</span>
           </h2>
         </div>
@@ -182,7 +186,7 @@ const Index = () => {
       <div className="relative mb-12 group">
         <div className="relative aspect-video lg:aspect-[21/9] bg-black border border-white/10 overflow-hidden shadow-2xl transition-colors group-hover:border-primary/20">
           <video
-            autoPlay muted loop playsInline
+            autoPlay muted loop playsInline preload="none"
             className="w-full h-full object-cover saturate-[0.3] opacity-60 group-hover:opacity-80 transition-all duration-700"
           >
             <source src="/1.mp4" type="video/mp4" />
@@ -266,7 +270,7 @@ const Index = () => {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-0 items-stretch">
             <ScrollReveal>
               <motion.div whileHover={{ y: -2 }} className="relative border border-primary/15 bg-[hsl(80_10%_3%)] p-8 sm:p-10 overflow-hidden h-full opacity-80">
-                <img src="/bandur/1.webp" alt="" className="absolute inset-0 w-full h-full object-cover saturate-[0.3] opacity-20" />
+                <img src="/bandur/1.webp" alt="Mitsubishi Pajero переданий 36-й бригаді морської піхоти ЗСУ" className="absolute inset-0 w-full h-full object-cover saturate-[0.3] opacity-20" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                 <div className="absolute top-0 left-0 w-1 h-full bg-primary/40" />
                 <span className="inline-flex items-center gap-2 font-mono-tactical text-[10px] text-primary/70 border border-primary/20 bg-primary/5 px-3 py-1.5 mb-6 uppercase">✓ {t('МІСІЯ #007 · ВИКОНАНО', 'MISSION #007 · COMPLETED')}</span>
@@ -276,9 +280,6 @@ const Index = () => {
                   <div className="flex items-center gap-3"><span className="w-4 h-px bg-primary/40" /><span className="text-foreground/60 text-sm font-light">{t('36-та ОБМП', '36th Marine Brigade')}</span></div>
                   <div className="flex items-center gap-3"><span className="w-4 h-px bg-border" /><span className="font-mono-tactical text-[10px] text-muted-foreground/60 uppercase">2003 · ПОЛЬЩА</span></div>
                 </div>
-                <Link to="/vehicles" className="font-mono-tactical text-[10px] text-primary/60 hover:text-primary inline-flex items-center gap-1 group transition-colors uppercase">
-                  {t('ПЕРЕГЛЯНУТИ ФОТОЗВІТ', 'VIEW PHOTO REPORT')} <motion.span whileHover={{ x: 4 }}>→</motion.span>
-                </Link>
               </motion.div>
             </ScrollReveal>
 
@@ -301,8 +302,8 @@ const Index = () => {
                 </span>
                 <h3 className="font-bebas text-[clamp(32px,5vw,48px)] text-foreground leading-[0.85] mb-1">{t('МІСІЯ', 'MISSION')}</h3>
                 <h3 className="font-bebas text-[clamp(64px,10vw,100px)] text-primary leading-[0.85] mb-4">#037</h3>
-                <button onClick={openDonate} className="relative overflow-hidden w-full font-mono-tactical text-[11px] tracking-[.08em] px-10 py-4 mb-4 bg-primary text-black border border-primary transition-all duration-300 group hover:shadow-[0_0_30px_rgba(184,212,46,0.35)] active:scale-[0.97]">
-                  <span className="relative z-10 uppercase">{t('ЗАДОНАТИТИ НА АВТО →', 'DONATE FOR A VEHICLE →')}</span>
+                <button onClick={openDonate} className="btn-unified w-full mb-4">
+                  {t('ЗАДОНАТИТИ НА АВТО →', 'DONATE FOR A VEHICLE →')}
                 </button>
                 <div className="grid grid-cols-4 gap-2">
                   {['UAH', 'EUR', 'USD', 'GBP'].map(c => (
@@ -344,7 +345,7 @@ const Index = () => {
             ].map((card, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
                 <a href="https://www.facebook.com/ZoryaPeremogi23" target="_blank" rel="noopener noreferrer" className="group relative h-[400px] flex flex-col justify-end overflow-hidden border border-border/50 bg-secondary/10">
-                  <img src={card.img} alt="" className="absolute inset-0 w-full h-full object-cover saturate-[0.3] opacity-60 group-hover:opacity-80 transition-all duration-700" />
+                  <img src={card.img} alt={card.title as string} className="absolute inset-0 w-full h-full object-cover saturate-[0.3] opacity-60 group-hover:opacity-80 transition-all duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-80" />
                   <div className="relative p-6 transition-transform duration-500 group-hover:-translate-y-2">
                     <div className="flex justify-between items-end mb-4">
@@ -384,7 +385,7 @@ const Index = () => {
               <span className="text-foreground block">{t('КОЖНЕ АВТО', 'EVERY VEHICLE')}</span>
               <span className="text-primary block">{t('РЯТУЄ ЖИТТЯ', 'SAVES LIVES')}</span>
             </h2>
-            <button onClick={openDonate} className="relative overflow-hidden font-mono-tactical text-[11px] tracking-[.08em] px-14 py-5 mb-5 bg-primary text-black border border-primary transition-all duration-300 group hover:shadow-[0_0_30px_rgba(184,212,46,0.4)] uppercase active:scale-[0.97]">
+            <button onClick={openDonate} className="btn-unified mb-5 px-14 py-5">
               {t('ЗАДОНАТИТИ ЗАРАЗ →', 'DONATE NOW →')}
             </button>
             <div className="flex gap-2 justify-center">
