@@ -1,9 +1,10 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLang } from '@/contexts/LanguageContext';
 import { useDonateModal } from '@/contexts/DonateModalContext';
 import ScrollReveal from '@/components/ScrollReveal';
-import AnimatedCounter from '@/components/AnimatedCounter';
+
+const AnimatedCounter = lazy(() => import('@/components/AnimatedCounter'));
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Facebook } from 'lucide-react';
@@ -120,7 +121,9 @@ const About = () => {
             src="/banner.webp"
             alt="Засновники фонду Зоря Перемоги"
             fetchPriority="high"
-            className="absolute inset-0 w-full h-full object-cover object-top md:object-center saturate-[0.5] brightness-[0.8] transition-all duration-1000"
+            width={1920}
+            height={1080}
+            className="absolute inset-0 w-full h-full object-cover object-top md:object-center saturate-[0.58] brightness-[0.92] transition-all duration-1000"
           />
         </picture>
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent pointer-events-none" />
@@ -128,7 +131,7 @@ const About = () => {
         <div className="relative h-full container mx-auto px-4 flex flex-col justify-end pb-14 z-10">
           <ScrollReveal>
             <span className="font-mono-tactical text-[9px] text-primary mb-3 block tracking-[0.2em] uppercase">// {t('ПРО ФОНД', 'ABOUT THE FUND')}</span>
-            <h1 className="font-bebas text-[clamp(44px,11vw,100px)] leading-[0.85] mb-3 uppercase tracking-wide">
+            <h1 className="font-bebas text-[clamp(44px,11vw,100px)] leading-[1] mb-3 uppercase tracking-[0.03em]">
               <span className="text-foreground block">{t('ЛЮДИ, ЯКІ', 'PEOPLE WHO')}</span>
               <span className="text-primary block">{t('НЕ ЧЕКАЮТЬ', "DON'T WAIT")}</span>
             </h1>
@@ -140,17 +143,19 @@ const About = () => {
       <section className="py-10 border-b border-border grid-overlay">
         <div className="container mx-auto px-4 text-center">
           <div className="grid grid-cols-3 md:grid-cols-5 gap-4">
-            {[
-              { end: 36, suffix: '+', label: t('АВТО НА ФРОНТІ', 'VEHICLES DEPLOYED') },
-              { end: 15, suffix: 'M+', label: t('ГРИВЕНЬ ЗІБРАНО', 'UAH RAISED') },
-              { end: 100, suffix: '+', label: t('МЕДИЧНИХ ДОПОМОГ', 'MEDICAL AID') },
-              { end: 20, suffix: '+', label: t('ВОЛОНТЕРІВ', 'VOLUNTEERS') },
-              { end: 100, suffix: '%', label: t('ЗВІТНІСТЬ', 'REPORTING') },
-            ].map((s, i) => (
-              <ScrollReveal key={i} delay={i * 0.05}>
-                <AnimatedCounter end={s.end} suffix={s.suffix} label={s.label} duration={2} />
-              </ScrollReveal>
-            ))}
+            <Suspense fallback={null}>
+              {[
+                { end: 36, suffix: '+', label: t('АВТО НА ФРОНТІ', 'VEHICLES DEPLOYED') },
+                { end: 15, suffix: 'M+', label: t('ГРИВЕНЬ ЗІБРАНО', 'UAH RAISED') },
+                { end: 100, suffix: '+', label: t('МЕДИЧНИХ ДОПОМОГ', 'MEDICAL AID') },
+                { end: 20, suffix: '+', label: t('ВОЛОНТЕРІВ', 'VOLUNTEERS') },
+                { end: 100, suffix: '%', label: t('ЗВІТНІСТЬ', 'REPORTING') },
+              ].map((s, i) => (
+                <ScrollReveal key={i} delay={i * 0.05}>
+                  <AnimatedCounter end={s.end} suffix={s.suffix} label={s.label} duration={2} />
+                </ScrollReveal>
+              ))}
+            </Suspense>
           </div>
         </div>
       </section>
@@ -161,7 +166,7 @@ const About = () => {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 items-center">
             <ScrollReveal>
               <span className="font-mono-tactical text-[10px] text-muted-foreground tracking-[0.2em] uppercase">// {t('ПОЧАТОК', 'THE BEGINNING')}</span>
-              <h2 className="font-bebas text-[clamp(32px,7vw,64px)] leading-[0.85] mt-2 mb-6 uppercase">
+              <h2 className="font-bebas text-[clamp(32px,7vw,64px)] leading-[1] mt-2 mb-6 uppercase">
                 <span className="text-foreground block">{t('ОДЕСА,', 'ODESA,')}</span>
                 <span className="text-primary block">{t('ЛЮТИЙ 2022', 'FEBRUARY 2022')}</span>
               </h2>
@@ -176,7 +181,7 @@ const About = () => {
             </ScrollReveal>
             <ScrollReveal delay={0.15}>
               <div className="relative overflow-hidden border border-white/10 shadow-2xl">
-                <img src="/first_wheakle.webp" alt="Одеса, лютий 2022 — перший виїзд фонду Зоря Перемоги" loading="lazy" decoding="async" className="w-full h-[320px] md:h-[420px] object-cover saturate-[0.6] brightness-[0.9]" />
+                <img src="/first_wheakle.webp" alt="Одеса, лютий 2022 — перший виїзд фонду Зоря Перемоги" width={1280} height={420} loading="lazy" decoding="async" className="w-full h-[320px] md:h-[420px] object-cover saturate-[0.69] brightness-[1.04]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                 <span className="absolute bottom-4 left-4 font-mono-tactical text-[9px] text-primary uppercase">// {t('ОДЕСА, ЛЮТИЙ 2022', 'ODESA, FEBRUARY 2022')}</span>
               </div>
@@ -190,7 +195,7 @@ const About = () => {
         <div className="container mx-auto px-4">
           <ScrollReveal>
             <span className="font-mono-tactical text-[10px] text-muted-foreground tracking-[0.2em] uppercase">// {t('ЗАСНОВНИКИ', 'FOUNDERS')}</span>
-            <h2 className="font-bebas text-[clamp(32px,7vw,56px)] leading-[0.85] mt-2 mb-12 uppercase">
+            <h2 className="font-bebas text-[clamp(32px,7vw,56px)] leading-[1] mt-2 mb-12 uppercase">
               <span className="text-foreground">{t('ТРИ ЛЮДИНИ. ', 'THREE PEOPLE. ')}</span>
               <span className="text-primary">{t('ОДНА МЕТА.', 'ONE GOAL.')}</span>
             </h2>
@@ -227,7 +232,7 @@ const About = () => {
                   <div className="absolute top-0 left-0 w-full h-[3px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
                   <span className="font-mono-tactical text-[9px] text-muted-foreground mb-4">{f.code}</span>
                   <div className="relative w-full aspect-[4/5] bg-secondary border border-white/5 mb-6 overflow-hidden">
-                    <img src={f.image} alt={f.name} loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.5] brightness-[0.8]" />
+                    <img src={f.image} alt={f.name} width={400} height={500} loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.58] brightness-[0.92]" />
                   </div>
                   <h3 className="font-bebas text-2xl text-foreground uppercase tracking-wide">{f.name}</h3>
                   <span className="font-mono-tactical text-[10px] text-primary block mt-1 mb-4 uppercase">{f.role}</span>
@@ -250,7 +255,7 @@ const About = () => {
           <ScrollReveal>
             <div className="mb-12">
               <span className="font-mono-tactical text-[10px] text-primary tracking-[0.4em] uppercase block mb-3">// {t('НАПРЯМКИ ДОПОМОГИ', 'AREAS OF ASSISTANCE')}</span>
-              <h2 className="font-bebas text-[clamp(40px,8vw,64px)] leading-[0.85] uppercase">
+              <h2 className="font-bebas text-[clamp(40px,8vw,64px)] leading-[1] uppercase">
                 <span className="text-foreground">{t('БІЛЬШЕ ', 'MORE ')}</span>
                 <span className="text-primary">{t('НІЖ ПРОСТО АВТО', 'THAN JUST CARS')}</span>
               </h2>
@@ -270,15 +275,19 @@ const About = () => {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.4 }}
-                        src={cat.images[innerIndex]} 
-                        className="w-full h-full object-cover object-center saturate-[0.5] brightness-[0.8]"
+                        src={cat.images[innerIndex]}
+                        width={1200}
+                        height={650}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-center saturate-[0.58] brightness-[0.92]"
                       />
                     </AnimatePresence>
                     
 
                     <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={prevImg} className="p-3 bg-black/40 hover:bg-primary/80 backdrop-blur-md border border-white/10 transition-all text-white"><ChevronLeft className="w-6 h-6" /></button>
-                      <button onClick={nextImg} className="p-3 bg-black/40 hover:bg-primary/80 backdrop-blur-md border border-white/10 transition-all text-white"><ChevronRight className="w-6 h-6" /></button>
+                      <button onClick={prevImg} aria-label={t('Попереднє фото', 'Previous photo')} className="p-3 bg-black/40 hover:bg-primary/80 backdrop-blur-md border border-white/10 transition-all text-white"><ChevronLeft className="w-6 h-6" /></button>
+                      <button onClick={nextImg} aria-label={t('Наступне фото', 'Next photo')} className="p-3 bg-black/40 hover:bg-primary/80 backdrop-blur-md border border-white/10 transition-all text-white"><ChevronRight className="w-6 h-6" /></button>
                     </div>
 
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
@@ -310,7 +319,7 @@ const About = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <span className={`font-mono-tactical text-[11px] ${activeTab === tab.id ? 'text-primary' : 'text-muted-foreground'}`}>{tab.id} //</span>
-                      <h4 className={`font-bebas text-lg md:text-2xl uppercase transition-colors ${activeTab === tab.id ? 'text-foreground' : 'text-muted-foreground'}`}>{tab.label}</h4>
+                      <span className={`font-bebas text-lg md:text-2xl uppercase transition-colors ${activeTab === tab.id ? 'text-foreground' : 'text-muted-foreground'}`}>{tab.label}</span>
                     </div>
                     <span className={`font-bebas text-xl ${activeTab === tab.id ? 'text-primary' : 'text-muted-foreground/30'}`}>{tab.stat}</span>
                   </div>
@@ -371,7 +380,7 @@ const About = () => {
               <ScrollReveal key={i} delay={i * 0.1}>
                 <div className="group relative border border-white/5 bg-secondary/5 p-2">
                   <div className="relative h-[220px] overflow-hidden" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%)' }}>
-                    <img src={v.img} alt={v.country} loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.5] brightness-[0.8] group-hover:saturate-100 group-hover:scale-105 transition-all duration-700" />
+                    <img src={v.img} alt={v.country} width={400} height={220} loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.58] brightness-[0.92] group-hover:saturate-100 group-hover:scale-105 transition-all duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 font-bebas text-6xl text-white/10">{v.code}</span>
                     <div className="absolute top-4 right-4 w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(var(--primary-rgb),0.8)]" />
@@ -423,7 +432,7 @@ const About = () => {
         <div className="container mx-auto px-4">
           <ScrollReveal>
             <span className="font-mono-tactical text-[10px] text-primary tracking-[0.4em] uppercase block mb-6">// {t('ВЕРІФІКАЦІЯ', 'VERIFICATION')}</span>
-            <h2 className="font-bebas text-[clamp(40px,8vw,64px)] leading-[0.8] mb-12 uppercase">
+            <h2 className="font-bebas text-[clamp(40px,8vw,64px)] leading-[1] mb-12 uppercase">
               <span className="text-foreground">{t('ПЕРЕВІРЕНО НА ', 'VERIFIED AT THE ')}</span>
               <span className="text-primary">{t('НАЙВИЩОМУ РІВНІ', 'HIGHEST LEVEL')}</span>
             </h2>
@@ -439,7 +448,7 @@ const About = () => {
                 <div className="tactical-card group bg-secondary/10 border border-white/10 hover:border-primary/30 p-6 flex flex-col h-full relative overflow-hidden transition-colors duration-500">
                   <div className="absolute top-0 left-0 w-full h-[3px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
                   <div className="aspect-[16/10] overflow-hidden mb-6 relative border border-white/5">
-                    <img src={v.img} alt={v.name} loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.5] brightness-[0.8] group-hover:saturate-100 group-hover:brightness-100 group-hover:scale-105 transition-all duration-700" />
+                    <img src={v.img} alt={v.name} width={800} height={500} loading="lazy" decoding="async" className="w-full h-full object-cover saturate-[0.58] brightness-[0.92] group-hover:saturate-100 group-hover:brightness-100 group-hover:scale-105 transition-all duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                   </div>
                   <h3 className="font-bebas text-2xl text-foreground mb-1 uppercase tracking-tight">{v.name}</h3>
@@ -456,7 +465,7 @@ const About = () => {
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4 text-center max-w-2xl">
           <ScrollReveal>
-            <h2 className="font-bebas text-[clamp(32px,7vw,56px)] leading-[0.85] mb-6 uppercase ">
+            <h2 className="font-bebas text-[clamp(32px,7vw,56px)] leading-[1] mb-6 uppercase ">
               <span className="text-foreground block">{t('СТАНЬТЕ ЧАСТИНОЮ', 'BECOME PART OF')}</span>
               <span className="text-primary block">{t('ПЕРЕМОГИ', 'VICTORY')}</span>
             </h2>

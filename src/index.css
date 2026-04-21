@@ -4,6 +4,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Bebas Neue fallback with adjusted metrics to minimise font-swap CLS.
+   size-adjust squishes the fallback so line heights match before the real
+   font loads (or never loads, with display=optional). */
+@font-face {
+  font-family: "Bebas Neue Fallback";
+  src: local("Arial Narrow"), local("Arial");
+  size-adjust: 72%;
+  ascent-override: 110%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   :root {
     --background: 80 30% 4%;
@@ -36,7 +48,7 @@
 
     --radius: 0rem;
 
-    --dim: 80 25% 21%;
+    --dim: 80 20% 45%;
     --surface: 80 25% 7%;
   }
 }
@@ -50,15 +62,13 @@
     font-family: "Inter", sans-serif;
     font-weight: 300;
   }
-  h1,
-  h2,
-  h3 {
-    font-family: "Bebas Neue", sans-serif;
-    line-height: 0.9;
-  }
 }
 
 @layer components {
+  .font-bebas {
+    letter-spacing: 0.03em;
+  }
+
   .font-mono-tactical {
     font-family: "Share Tech Mono", monospace;
     text-transform: uppercase;

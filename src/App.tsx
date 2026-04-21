@@ -5,10 +5,10 @@ import { useEffect, lazy, Suspense } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { DonateModalProvider, useDonateModal } from "@/contexts/DonateModalContext";
-import DonateModal from "@/components/DonateModal";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import CookieBanner from "@/components/CookieBanner";
+const DonateModal = lazy(() => import("@/components/DonateModal"));
+const CookieBanner = lazy(() => import("@/components/CookieBanner"));
 
 const Index = lazy(() => import("./pages/Index"));
 const Vehicles = lazy(() => import("./pages/Vehicles"));
@@ -16,12 +16,19 @@ const About = lazy(() => import("./pages/About"));
 const HowItWorks = lazy(() => import("./pages/HowItWorks"));
 const Contacts = lazy(() => import("./pages/Contacts"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+const Refund = lazy(() => import("./pages/Refund"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+
+// Disable browser's native scroll restoration so it never jumps to
+// a saved position on refresh — we control scroll position ourselves.
+if (typeof window !== 'undefined') {
+  window.history.scrollRestoration = 'manual';
+}
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   }, [pathname]);
   return null;
 };
@@ -33,17 +40,20 @@ const AppContent = () => {
   return (
     <>
       <Navigation />
-      <Suspense fallback={null}>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/vehicles" element={<Vehicles />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/how-it-works" element={<HowItWorks />} />
-          <Route path="/contacts" element={<Contacts />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
+      <main className="min-h-screen">
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/vehicles" element={<Vehicles />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/contacts" element={<Contacts />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/refund" element={<Refund />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </main>
       <Footer />
       <DonateModal open={isOpen} onClose={closeDonate} />
       <CookieBanner />

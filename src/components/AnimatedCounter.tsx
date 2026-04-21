@@ -91,7 +91,7 @@ const AnimatedCounter = ({
       
       {/* Optional sublabel */}
       {sublabel && (
-        <span className="font-mono-tactical text-[9px] text-dim block mt-1 text-center">
+        <span className="font-mono-tactical text-[9px] text-muted-foreground block mt-1 text-center">
           {sublabel}
         </span>
       )}

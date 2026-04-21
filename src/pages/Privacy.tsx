@@ -19,7 +19,7 @@ const Privacy = () => {
             // {t(`ЮРИДИЧНА ІНФОРМАЦІЯ`, 'LEGAL INFORMATION')}
           </p>
 
-          <h1 className="font-bebas text-[clamp(40px,8vw,72px)] leading-[0.9]">
+          <h1 className="font-bebas text-[clamp(40px,8vw,72px)] leading-[1]">
             <span className="text-foreground block">{t(`ПОЛІТИКА`, 'PRIVACY')}</span>
             <span className="text-primary block">{t(`КОНФІДЕНЦІЙНОСТІ`, 'POLICY')}</span>
           </h1>

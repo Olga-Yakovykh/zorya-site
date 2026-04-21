@@ -25,7 +25,7 @@ const CopyRow = ({ label, value }: { label: string; value?: string }) => {
         <p className="font-mono-tactical text-[9px] text-muted-foreground uppercase tracking-widest mb-0.5">{label}</p>
         <p className="font-mono-tactical text-[11px] text-foreground break-all">{value}</p>
       </div>
-      <button onClick={handleCopy} className="shrink-0 mt-3 text-muted-foreground hover:text-primary transition-colors p-1">
+      <button onClick={handleCopy} aria-label={`Copy ${label}`} className="shrink-0 mt-3 text-muted-foreground hover:text-primary transition-colors p-1">
         {copied ? <Check size={12} className="text-primary" /> : <Copy size={12} />}
       </button>
     </div>
@@ -90,7 +90,7 @@ const DonateModal = ({ open, onClose }: DonateModalProps) => {
                   {t('ЗАДОНАТИТИ', 'DONATE')}
                 </h2>
               </div>
-              <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors mt-1">
+              <button onClick={onClose} aria-label={t('Закрити', 'Close')} className="text-muted-foreground hover:text-foreground transition-colors mt-1">
                 <X size={18} />
               </button>
             </div>
@@ -143,9 +143,6 @@ const DonateModal = ({ open, onClose }: DonateModalProps) => {
                   <CopyRow label={t('БАНК', 'BANK')} value={active.bankName} />
                   {active.bankAddr && <CopyRow label={t('АДРЕСА БАНКУ', 'BANK ADDRESS')} value={active.bankAddr} />}
                   {active.recipientAddr && <CopyRow label={t('АДРЕСА ОТРИМУВАЧА', 'RECIPIENT ADDRESS')} value={active.recipientAddr} />}
-                  {active.corrBank && <CopyRow label={t('БАНК-КОРЕСПОНДЕНТ', 'CORRESPONDENT BANK')} value={active.corrBank} />}
-                  {active.corrSwift && <CopyRow label="CORR. SWIFT" value={active.corrSwift} />}
-                  {active.corrAcc && <CopyRow label={t('РАХУНОК КОРЕСПОНДЕНТА', 'CORR. ACCOUNT')} value={active.corrAcc} />}
                   <CopyRow label={t('ПРИЗНАЧЕННЯ', 'PURPOSE')} value={active.purpose} />
                 </div>
               </div>

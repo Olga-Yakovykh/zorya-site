@@ -71,7 +71,7 @@ const CopyIBAN = ({ currency, iban, flag }: { currency: string, iban: string, fl
     <div className="flex items-center gap-2 border-b border-border pb-2">
       <span className="font-mono-tactical text-[10px] text-primary shrink-0 w-8">{currency}</span>
       <span className="font-mono-tactical text-[13px] text-foreground flex-1 break-all">{iban}</span>
-      <button onClick={handleCopy} className="shrink-0 text-muted-foreground hover:text-primary">
+      <button onClick={handleCopy} aria-label={`Copy ${currency} IBAN`} className="shrink-0 text-muted-foreground hover:text-primary">
         {copied ? <Check size={12} className="text-primary" /> : <Copy size={12} />}
       </button>
     </div>

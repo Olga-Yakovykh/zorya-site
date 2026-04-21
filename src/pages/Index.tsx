@@ -1,11 +1,13 @@
-import React, { useRef } from 'react';
+import React, { useRef, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLang } from '@/contexts/LanguageContext';
 import { useDonateModal } from '@/contexts/DonateModalContext';
 import ScrollReveal from '@/components/ScrollReveal';
 import RadarSVG from '@/components/RadarSVG';
-import AnimatedCounter from '@/components/AnimatedCounter';
-import TextScramble from '@/components/TextScramble';
+
+// Below-fold components: lazy-loaded so they don't block initial render
+const AnimatedCounter = lazy(() => import('@/components/AnimatedCounter'));
+const TextScramble = lazy(() => import('@/components/TextScramble'));
 const heroImg = '/hero-vehicle.jpg';
 const photoMedicine = '/medicine.webp';
 const photoEquipment = '/equipment.webp';
@@ -38,7 +40,9 @@ const Index = () => {
           <img
             src={heroImg}
             alt="Благодійний фонд Зоря Перемоги — позашляховики 4x4 для ЗСУ"
-            className="w-full h-full object-cover opacity-[0.15] saturate-[0.3]"
+            width={1920}
+            height={1080}
+            className="w-full h-full object-cover opacity-[0.17] saturate-[0.35]"
           />
         </div>
 
@@ -46,7 +50,7 @@ const Index = () => {
           <RadarSVG />
         </div>
 
-        <span className="absolute top-20 right-6 font-mono-tactical text-[8px] text-dim">
+        <span className="absolute top-20 right-6 font-mono-tactical text-[8px] text-dim" aria-hidden="true">
           SEC. 01 — OVERVIEW / REF. NO: ZP-2026
         </span>
 
@@ -62,7 +66,7 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h1 className="font-bebas text-[clamp(60px,12vw,100px)] leading-[0.9] mb-6">
+            <h1 className="font-bebas text-[clamp(60px,12vw,100px)] leading-[1] mb-6">
               <motion.span className="text-foreground block" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
                 {t('ЗОРЯ', 'ZORYA')}
               </motion.span>
@@ -84,9 +88,9 @@ const Index = () => {
           <ScrollReveal delay={0.25}>
             <div className="flex items-center gap-4 mb-8 flex-wrap text-[12px] font-mono-tactical text-muted-foreground">
               <span><span className="text-primary">✓</span> {t('36 АВТО ПЕРЕДАНО', '36 VEHICLES DELIVERED')}</span>
-              <span className="text-dim">·</span>
+              <span className="text-dim" aria-hidden="true">·</span>
               <span><span className="text-primary">✓</span> {t('ЗВІТ ПО КОЖНОМУ АВТО', 'REPORT FOR EVERY VEHICLE')}</span>
-              <span className="text-dim">·</span>
+              <span className="text-dim" aria-hidden="true">·</span>
               <span><span className="text-primary">✓</span> {t('ДОНОРИ З УСІЄЇ ЄВРОПИ', 'DONORS FROM ALL OF EUROPE')}</span>
             </div>
           </ScrollReveal>
@@ -107,11 +111,11 @@ const Index = () => {
                 </span>
               </Link>
             </div>
-            <span className="font-mono-tactical text-[9px] text-dim block mt-3">
+            <span className="font-mono-tactical text-[9px] text-muted-foreground block mt-3">
               {t('РЕКВІЗИТИ UA / EUR / USD / GBP', 'BANK DETAILS UA / EUR / USD / GBP')}
             </span>
           </ScrollReveal>
-          <span className="absolute bottom-8 left-4 font-mono-tactical text-[8px] text-dim">LAT 46.4825° N</span>
+          <span className="absolute bottom-8 left-4 font-mono-tactical text-[8px] text-dim" aria-hidden="true">LAT 46.4825° N</span>
         </div>
       </section>
 
@@ -120,25 +124,33 @@ const Index = () => {
         <div className="absolute inset-0 grid-overlay opacity-40" />
         <div className="container mx-auto px-4 relative">
           <div className="grid grid-cols-3">
-            <div className="py-10 sm:py-14 text-center border-r border-border relative group">
+            <div className="py-10 sm:py-14 min-h-[160px] sm:min-h-[200px] text-center border-r border-border relative group">
               <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
                 <span className="font-bebas text-[clamp(48px,10vw,96px)] text-primary leading-none block">
-                  <AnimatedCounter end={36} suffix="" label="" duration={2.5} />
+                  <Suspense fallback={<span>36</span>}>
+                    <AnimatedCounter end={36} suffix="" label="" duration={2.5} />
+                  </Suspense>
                 </span>
                 <span className="font-mono-tactical text-[8px] sm:text-[10px] text-foreground tracking-[0.2em] block mt-1 uppercase">{t('АВТО НА ФРОНТІ', 'VEHICLES DEPLOYED')}</span>
               </motion.div>
             </div>
-            <div className="py-10 sm:py-14 text-center border-r border-border relative">
+            <div className="py-10 sm:py-14 min-h-[160px] sm:min-h-[200px] text-center border-r border-border relative">
               <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.15 }}>
                 <span className="font-bebas text-[clamp(48px,10vw,96px)] text-foreground leading-none block">
-                  <AnimatedCounter end={15} suffix="M" label="" duration={2.5} />
+                  <Suspense fallback={<span>15M</span>}>
+                    <AnimatedCounter end={15} suffix="M" label="" duration={2.5} />
+                  </Suspense>
                 </span>
                 <span className="font-mono-tactical text-[8px] sm:text-[10px] text-foreground tracking-[0.2em] block mt-1 uppercase">{t('ГРИВЕНЬ ЗІБРАНО', 'UAH RAISED')}</span>
               </motion.div>
             </div>
-            <div className="py-10 sm:py-14 text-center relative">
+            <div className="py-10 sm:py-14 min-h-[160px] sm:min-h-[200px] text-center relative">
               <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.3 }}>
-                <div className="h-[clamp(48px,10vw,96px)] flex items-center justify-center"><TextScramble /></div>
+                <div className="h-[clamp(48px,10vw,96px)] flex items-center justify-center">
+                  <Suspense fallback={<span className="font-bebas text-[clamp(48px,10vw,96px)] text-foreground leading-none">20+</span>}>
+                    <TextScramble />
+                  </Suspense>
+                </div>
                 <span className="font-mono-tactical text-[8px] sm:text-[10px] text-foreground tracking-[0.2em] block mt-1 uppercase">{t('КРАЇН ПОШУКУ', 'SEARCH COUNTRIES')}</span>
               </motion.div>
             </div>
@@ -148,7 +160,10 @@ const Index = () => {
       </section>
 
 {/* ── SECTION: WAR REALITY (VIBRANT & CLEAR) ── */}
-<section className="py-24 bg-[#020202] relative overflow-hidden border-y border-white/5">
+<section
+  className="py-24 bg-[#020202] relative overflow-hidden border-y border-white/5"
+  style={{ contentVisibility: 'auto', containIntrinsicSize: '0 500px' }}
+>
   <div className="absolute inset-0 grid-overlay opacity-[0.03] pointer-events-none" />
 
   <div className="container mx-auto px-6 relative z-10">
@@ -163,7 +178,7 @@ const Index = () => {
               {t('АНАЛІЗ ВТРАТ // REF.042', 'LOSS ANALYSIS // REF.042')}
             </span>
           </div>
-          <h2 className="font-bebas text-[clamp(40px,8vw,64px)] leading-[0.85] uppercase">
+          <h2 className="font-bebas text-[clamp(40px,8vw,64px)] leading-[1] uppercase">
             <span className="text-foreground block">{t('АВТО НА ФРОНТІ —', 'VEHICLES AT WAR —')}</span>
             <span className="text-primary">{t('ЦЕ РОЗХІДНИК', 'ARE CONSUMABLES')}</span>
           </h2>
@@ -184,12 +199,13 @@ const Index = () => {
     {/* КРУПНОЕ ВИДЕО (КИНОШНЫЙ ФОРМАТ) */}
     <ScrollReveal delay={0.2}>
       <div className="relative mb-12 group">
-        <div className="relative aspect-video lg:aspect-[21/9] bg-black border border-white/10 overflow-hidden shadow-2xl transition-colors group-hover:border-primary/20">
+        <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-video bg-black border border-white/10 overflow-hidden shadow-2xl transition-colors group-hover:border-primary/20">
           <video
             autoPlay muted loop playsInline preload="none"
-            className="w-full h-full object-cover saturate-[0.3] opacity-60 group-hover:opacity-80 transition-all duration-700"
+            className="w-full h-full object-cover saturate-[0.35] opacity-[0.69] group-hover:opacity-[0.92] transition-all duration-700"
           >
             <source src="/1.mp4" type="video/mp4" />
+            <track kind="captions" src="/captions.vtt" label="Captions" default />
           </video>
           
           <div className="absolute inset-0 p-8 flex flex-col justify-between pointer-events-none font-mono-tactical text-[10px]">
@@ -230,17 +246,21 @@ const Index = () => {
             {/* ФОТО МАШИНЫ (ЯРЧЕ В HOVER) */}
             <img
               src={item.img}
-              className="absolute inset-0 w-full h-full object-cover saturate-[0.3] opacity-60 group-hover:opacity-80 transition-all duration-700"
               alt=""
+              width={724}
+              height={965}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover saturate-[0.35] opacity-[0.69] group-hover:opacity-[0.92] transition-all duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-80" />
             
             {/* КОНТЕНТ (ТЕКСТ НА КОНТРАСТНОМ ФОНЕ) */}
             <div className="absolute inset-0 p-8 flex flex-col justify-end z-20">
               <span className="font-mono-tactical text-primary text-[14px] mb-3 font-bold group-hover:text-primary transition-colors">{item.id}</span>
-              <h4 className="font-bebas text-4xl text-white leading-none mb-4 group-hover:text-primary transition-colors">
+              <h3 className="font-bebas text-4xl text-white leading-none mb-4 group-hover:text-primary transition-colors">
                 {item.title}
-              </h4>
+              </h3>
               <p className="font-body text-[14px] text-gray-200 leading-relaxed max-w-[260px] opacity-100">
                 {item.desc}
               </p>
@@ -270,12 +290,12 @@ const Index = () => {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-0 items-stretch">
             <ScrollReveal>
               <motion.div whileHover={{ y: -2 }} className="relative border border-primary/15 bg-[hsl(80_10%_3%)] p-8 sm:p-10 overflow-hidden h-full opacity-80">
-                <img src="/bandur/1.webp" alt="Mitsubishi Pajero переданий 36-й бригаді морської піхоти ЗСУ" className="absolute inset-0 w-full h-full object-cover saturate-[0.3] opacity-20" />
+                <img src="/bandur/1.webp" alt="Mitsubishi Pajero переданий 36-й бригаді морської піхоти ЗСУ" width={1200} height={900} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover saturate-[0.35] opacity-[0.23]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                 <div className="absolute top-0 left-0 w-1 h-full bg-primary/40" />
                 <span className="inline-flex items-center gap-2 font-mono-tactical text-[10px] text-primary/70 border border-primary/20 bg-primary/5 px-3 py-1.5 mb-6 uppercase">✓ {t('МІСІЯ #007 · ВИКОНАНО', 'MISSION #007 · COMPLETED')}</span>
-                <h3 className="font-bebas text-[clamp(40px,6vw,64px)] text-foreground/70 leading-[0.85]">MITSUBISHI</h3>
-                <h3 className="font-bebas text-[clamp(40px,6vw,64px)] text-primary/60 leading-[0.85] mb-6">PAJERO</h3>
+                <h3 className="font-bebas text-[clamp(40px,6vw,64px)] text-foreground/70 leading-[1]">MITSUBISHI</h3>
+                <h3 className="font-bebas text-[clamp(40px,6vw,64px)] text-primary/60 leading-[1] mb-6">PAJERO</h3>
                 <div className="space-y-3 mb-8">
                   <div className="flex items-center gap-3"><span className="w-4 h-px bg-primary/40" /><span className="text-foreground/60 text-sm font-light">{t('36-та ОБМП', '36th Marine Brigade')}</span></div>
                   <div className="flex items-center gap-3"><span className="w-4 h-px bg-border" /><span className="font-mono-tactical text-[10px] text-muted-foreground/60 uppercase">2003 · ПОЛЬЩА</span></div>
@@ -285,7 +305,7 @@ const Index = () => {
 
             <div className="hidden lg:flex flex-col items-center justify-center px-6 gap-3">
               <div className="w-px h-full bg-border max-h-16" />
-              <motion.div animate={{ x: [0, 6, 0] }} transition={{ duration: 1.5, repeat: Infinity }} className="flex flex-col items-center gap-1 text-center font-mono-tactical text-[9px] text-dim uppercase">
+              <motion.div animate={{ x: [0, 6, 0] }} transition={{ duration: 1.5, repeat: Infinity }} className="flex flex-col items-center gap-1 text-center font-mono-tactical text-[9px] text-muted-foreground uppercase">
                 <span>{t('МІСІЯ', 'MISSION')}<br />{t('ЗАВЕРШЕНА', 'COMPLETE')}</span>
                 <span className="text-primary text-xl">→</span>
                 <span>{t('ЗБИРАЄМО', 'RAISING')}<br />{t('ДАЛІ', 'NEXT')}</span>
@@ -300,8 +320,8 @@ const Index = () => {
                   <motion.span className="w-1.5 h-1.5 bg-primary rounded-full" animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1, repeat: Infinity }} />
                   ⟳ {t('ЗБІР ВІДКРИТО', 'FUNDRAISING OPEN')}
                 </span>
-                <h3 className="font-bebas text-[clamp(32px,5vw,48px)] text-foreground leading-[0.85] mb-1">{t('МІСІЯ', 'MISSION')}</h3>
-                <h3 className="font-bebas text-[clamp(64px,10vw,100px)] text-primary leading-[0.85] mb-4">#037</h3>
+                <h3 className="font-bebas text-[clamp(32px,5vw,48px)] text-foreground leading-[1] mb-1">{t('МІСІЯ', 'MISSION')}</h3>
+                <h3 className="font-bebas text-[clamp(64px,10vw,100px)] text-primary leading-[1] mb-4">#037</h3>
                 <button onClick={openDonate} className="btn-unified w-full mb-4">
                   {t('ЗАДОНАТИТИ НА АВТО →', 'DONATE FOR A VEHICLE →')}
                 </button>
@@ -329,7 +349,7 @@ const Index = () => {
           <ScrollReveal>
             <div className="mb-14 text-center">
               <span className="font-mono-tactical text-[11px] text-primary tracking-[0.3em] block mb-3 uppercase">// {t('Більше ніж просто авто', 'More than just vehicles')}</span>
-              <h2 className="font-bebas text-[clamp(40px,8vw,64px)] leading-[0.85] uppercase">
+              <h2 className="font-bebas text-[clamp(40px,8vw,64px)] leading-[1] uppercase">
                 <span className="text-foreground">{t('ІНШІ ', 'OTHER ')}</span>
                 <span className="text-primary">{t('НАПРЯМКИ', 'AREAS')}</span>
               </h2>
@@ -345,7 +365,7 @@ const Index = () => {
             ].map((card, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
                 <a href="https://www.facebook.com/ZoryaPeremogi23" target="_blank" rel="noopener noreferrer" className="group relative h-[400px] flex flex-col justify-end overflow-hidden border border-border/50 bg-secondary/10">
-                  <img src={card.img} alt={card.title as string} className="absolute inset-0 w-full h-full object-cover saturate-[0.3] opacity-60 group-hover:opacity-80 transition-all duration-700" />
+                  <img src={card.img} alt={card.title as string} width={600} height={800} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover saturate-[0.35] opacity-[0.69] group-hover:opacity-[0.92] transition-all duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent opacity-80" />
                   <div className="relative p-6 transition-transform duration-500 group-hover:-translate-y-2">
                     <div className="flex justify-between items-end mb-4">
@@ -381,7 +401,7 @@ const Index = () => {
         <div className="container mx-auto px-4 relative text-center">
           <ScrollReveal>
             <span className="font-mono-tactical text-[10px] text-primary tracking-[0.2em] block mb-4 uppercase">// {t('МІСІЯ #036 · ЗБІР ВІДКРИТО', 'MISSION #036 · FUNDRAISING OPEN')}</span>
-            <h2 className="font-bebas text-[clamp(40px,8vw,72px)] leading-[0.82] mb-6 uppercase">
+            <h2 className="font-bebas text-[clamp(40px,8vw,72px)] leading-[1] mb-6 uppercase">
               <span className="text-foreground block">{t('КОЖНЕ АВТО', 'EVERY VEHICLE')}</span>
               <span className="text-primary block">{t('РЯТУЄ ЖИТТЯ', 'SAVES LIVES')}</span>
             </h2>

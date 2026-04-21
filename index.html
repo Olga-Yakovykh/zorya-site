@@ -36,9 +36,25 @@
     <meta name="twitter:description" content="Благодійний фонд «Зоря Перемоги» — системне забезпечення ЗСУ позашляховиками 4×4. Передано 36+ авто на фронт." />
     <meta name="twitter:image" content="https://www.zorya.od.ua/og.jpg" />
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#b8d42e" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <!-- Critical CSS: paint dark background immediately before JS loads.
+         This eliminates the white flash that delays FCP. -->
+    <style>
+      html, body { background: hsl(80 30% 4%); margin: 0; }
+    </style>
+
+    <!-- Google Fonts — preconnect then stylesheet (non-blocking, no @import) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400&family=Share+Tech+Mono&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400&family=Share+Tech+Mono&display=swap" /></noscript>
 
     <!-- Preload above-the-fold images -->
     <link rel="preload" as="image" href="/hero-vehicle.jpg" fetchpriority="high" />
@@ -62,7 +78,7 @@
           "taxID": "45193047",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "вул. Пироговська, 6/3",
+            "streetAddress": "вул. Пироговська, 3",
             "addressLocality": "Одеса",
             "addressCountry": "UA",
             "postalCode": "65044"
@@ -91,7 +107,19 @@
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static shell: browser paints this immediately (FCP), React replaces it on hydrate -->
+      <nav aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:56px;background:hsl(80,30%,4%);border-bottom:1px solid hsl(80,30%,12%);z-index:50"></nav>
+      <div aria-hidden="true" style="min-height:85vh;background:hsl(80,30%,4%)">
+        <img
+          src="/hero-vehicle.jpg"
+          alt=""
+          aria-hidden="true"
+          fetchpriority="high"
+          style="position:absolute;top:0;right:0;width:40%;height:100%;object-fit:cover;opacity:0.17"
+        />
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

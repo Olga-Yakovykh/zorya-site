@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLang } from '@/contexts/LanguageContext';
 import ScrollReveal from '@/components/ScrollReveal';
 import { motion } from 'framer-motion';
-import { Image } from 'lucide-react';
+import { ChevronDown, SlidersHorizontal } from 'lucide-react';
 
 // ─────────────────────────────────────────────
 // DATA
@@ -486,6 +486,8 @@ const LazyImg = ({ src, alt, className = '', eager = false }: LazyImgProps) => {
         <img
           src={src}
           alt={alt}
+          width={800}
+          height={600}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           fetchPriority={eager ? 'high' : 'low'}
@@ -549,7 +551,16 @@ const SwipeHint = ({ visible }: { visible: boolean }) => (
 // CAROUSEL - Улучшенная версия
 // ─────────────────────────────────────────────
 
-const Carousel = ({ images, alt, isLot = false, lotCount }: CarouselProps) => {
+type CarouselProps = {
+  images: string[];
+  alt: string;
+  isLot?: boolean;
+  lotCount?: number;
+  /** Pass true only for the first carousel on the page to eagerly load its first slide */
+  priority?: boolean;
+};
+
+const Carousel = ({ images, alt, isLot = false, lotCount, priority = false }: CarouselProps) => {
   const [idx, setIdx] = useState(0);
   const [hintVisible, setHintVisible] = useState(true);
   const [unlockedSlides, setUnlockedSlides] = useState<Set<number>>(new Set(images.map((_: string, i: number) => i)));
@@ -608,8 +619,8 @@ const Carousel = ({ images, alt, isLot = false, lotCount }: CarouselProps) => {
               <LazyImg
                 src={`/${src}`}
                 alt={`${alt} — ${i + 1}`}
-                className="w-full h-full object-cover saturate-[0.5] brightness-[0.8]"
-                eager
+                className="w-full h-full object-cover saturate-[0.58] brightness-[0.92]"
+                eager={priority && i === 0}
               />
             ) : (
               <div className="w-full h-full bg-surface animate-pulse" />
@@ -635,31 +646,35 @@ const Carousel = ({ images, alt, isLot = false, lotCount }: CarouselProps) => {
         <div className="hidden md:block">
           <button
             onClick={(e) => { e.stopPropagation(); goTo(idx - 1); }}
+            aria-label="Previous photo"
             className="absolute left-0 top-0 bottom-0 w-16 z-20 flex items-center justify-center text-white/30 hover:text-primary hover:bg-black/20 transition-all opacity-0 group-hover:opacity-100"
           >
-            <span className="text-4xl font-light">‹</span>
+            <span className="text-4xl font-light" aria-hidden="true">‹</span>
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); goTo(idx + 1); }}
+            aria-label="Next photo"
             className="absolute right-0 top-0 bottom-0 w-16 z-20 flex items-center justify-center text-white/30 hover:text-primary hover:bg-black/20 transition-all opacity-0 group-hover:opacity-100"
           >
-            <span className="text-4xl font-light">›</span>
+            <span className="text-4xl font-light" aria-hidden="true">›</span>
           </button>
         </div>
       )}
 
       {/* 5. Индикаторы (Dots) - Делаем их "активными" полосками */}
       {total > 1 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-1.5 px-3 py-2 rounded-full bg-black/20 backdrop-blur-sm">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex rounded-full bg-black/20 backdrop-blur-sm">
           {images.map((_, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
-              className={`h-1 rounded-full transition-all duration-300 ${
-                i === idx ? 'w-6 bg-primary' : 'w-1.5 bg-white/40 hover:bg-white/60'
-              }`}
+              className="flex items-center justify-center px-1.5 py-[20px] first:pl-3 last:pr-3"
               aria-label={`Go to slide ${i + 1}`}
-            />
+            >
+              <span className={`h-1 rounded-full transition-all duration-300 block ${
+                i === idx ? 'w-6 bg-primary' : 'w-1.5 bg-white/40 hover:bg-white/60'
+              }`} />
+            </button>
           ))}
         </div>
       )}
@@ -685,6 +700,7 @@ const Carousel = ({ images, alt, isLot = false, lotCount }: CarouselProps) => {
 const Vehicles = () => {
   const { t } = useLang();
   const [activeFilter, setActiveFilter] = useState('ВСІ');
+  const [filterOpen, setFilterOpen] = useState(false);
 
   const filtered =
     activeFilter === 'ВСІ'
@@ -704,7 +720,7 @@ const Vehicles = () => {
       <section className="bg-card py-16 border-b border-border grid-overlay">
         <div className="container mx-auto px-4 relative">
           <ScrollReveal>
-            <h1 className="font-bebas text-[clamp(48px,10vw,80px)] leading-[0.9] mb-4">
+            <h1 className="font-bebas text-[clamp(48px,10vw,80px)] leading-[1] mb-4">
               <span className="text-foreground block">{t('ПЕРЕДАНІ', 'DELIVERED')}</span>
               <span className="text-primary block">{t('АВТО', 'VEHICLES')}</span>
             </h1>
@@ -713,35 +729,92 @@ const Vehicles = () => {
       </section>
 
       {/* Sticky filter */}
-{/* Sticky filter */}
-      <div className="sticky top-14 z-40 bg-background/95 backdrop-blur-md border-b border-border shadow-xl">
-        <div className="container mx-auto px-4 relative flex items-center py-4">
-          
-          {/* Лівий градієнт для візуального підказки скролу */}
-          <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none md:hidden" />
+      <div className="sticky top-14 z-30 bg-background/95 backdrop-blur-md border-b border-border shadow-xl">
+        {/* MOBILE: select-style filter */}
+        <div className="md:hidden px-4 py-3">
+          <p className="font-mono-tactical text-[9px] text-muted-foreground tracking-widest uppercase mb-1.5">
+            {t('// ФІЛЬТР ЗА МАРКОЮ', '// FILTER BY BRAND')}
+          </p>
+          <button
+            onClick={() => setFilterOpen(v => !v)}
+            aria-expanded={filterOpen}
+            aria-label={t('Фільтр за маркою', 'Filter by brand')}
+            className={`w-full flex items-center justify-between px-3 py-3 border transition-colors ${
+              filterOpen
+                ? 'bg-white/8 border-primary/60'
+                : 'bg-white/5 border-border hover:border-border/80'
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <SlidersHorizontal size={12} className="text-muted-foreground shrink-0" />
+              <span className="font-mono-tactical text-[12px] font-bold tracking-widest uppercase text-foreground">
+                {activeFilter === 'ВСІ' ? t('ВСІ МАРКИ', 'ALL BRANDS') : activeFilter}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              {activeFilter !== 'ВСІ' && (
+                <span className="font-mono-tactical text-[9px] text-black bg-primary px-1.5 py-0.5 leading-none font-bold">
+                  {filtered.length}
+                </span>
+              )}
+              <ChevronDown
+                size={16}
+                className={`text-foreground transition-transform duration-300 ${filterOpen ? 'rotate-180' : ''}`}
+              />
+            </div>
+          </button>
 
-          <div className="flex gap-2 overflow-x-auto no-scrollbar scroll-smooth snap-x">
-            {filters.map((f) => (
-              <button
-                key={f}
-                onClick={(e) => {
-                  setActiveFilter(f);
-                  e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className={`font-mono-tactical text-[10px] tracking-widest px-5 py-2.5 border transition-all duration-300 whitespace-nowrap snap-align-center active:scale-95 ${
-                  activeFilter === f
-                    ? 'bg-primary text-black border-primary font-bold shadow-[0_0_15px_rgba(var(--primary-rgb),0.3)]'
-                    : 'bg-white/5 text-muted-foreground border-white/10 hover:border-white/30'
-                }`}
-              >
-                {f}
-              </button>
-            ))}
+          <motion.div
+            initial={false}
+            animate={filterOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeInOut' }}
+            className="overflow-hidden"
+          >
+            <div className="pt-2 grid grid-cols-3 gap-1.5">
+              {filters.map((f) => (
+                <button
+                  key={f}
+                  onClick={() => {
+                    setActiveFilter(f);
+                    setFilterOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`font-mono-tactical text-[10px] tracking-widest px-2 py-3 border transition-all active:scale-95 ${
+                    activeFilter === f
+                      ? 'bg-primary text-black border-primary font-bold'
+                      : 'bg-white/5 text-muted-foreground border-white/10 hover:border-white/30'
+                  }`}
+                >
+                  {f === 'ВСІ' ? t('ВСІ', 'ALL') : f}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+
+        {/* DESKTOP: horizontal scroll */}
+        <div className="hidden md:block">
+          <div className="container mx-auto px-4 relative flex items-center py-4">
+            <div className="flex gap-2 overflow-x-auto no-scrollbar scroll-smooth">
+              {filters.map((f) => (
+                <button
+                  key={f}
+                  onClick={(e) => {
+                    setActiveFilter(f);
+                    e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`font-mono-tactical text-[10px] tracking-widest px-5 py-2.5 border transition-all duration-300 whitespace-nowrap active:scale-95 ${
+                    activeFilter === f
+                      ? 'bg-primary text-black border-primary font-bold shadow-[0_0_15px_rgba(var(--primary-rgb),0.3)]'
+                      : 'bg-white/5 text-muted-foreground border-white/10 hover:border-white/30'
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
           </div>
-
-          {/* Правий градієнт */}
-          <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none md:hidden" />
         </div>
       </div>
 
@@ -749,7 +822,7 @@ const Vehicles = () => {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center gap-3">
           <div className="h-[1px] flex-grow bg-white/5"></div>
-          <span className="font-mono-tactical text-[9px] text-white/40 uppercase tracking-[0.3em]">
+          <span className="font-mono-tactical text-[9px] text-white/60 uppercase tracking-[0.3em]">
             Знайдено: {filtered.length} одиниць
           </span>
           <div className="h-[1px] flex-grow bg-white/5"></div>
@@ -805,6 +878,7 @@ const Vehicles = () => {
                           alt={v.model}
                           isLot={isLot}
                           lotCount={v.sub_vehicles?.length}
+                          priority={i === 0}
                         />
                       )}
                     </div>
@@ -839,7 +913,7 @@ const Vehicles = () => {
                         {/* specs / manifest */}
                         {v.sub_vehicles ? (
                           <div>
-                            <span className="font-mono-tactical text-[8px] text-dim uppercase tracking-[0.3em] block mb-3 border-b border-border pb-1">
+                            <span className="font-mono-tactical text-[8px] text-muted-foreground uppercase tracking-[0.3em] block mb-3 border-b border-border pb-1">
                               Manifest_Assets:
                             </span>
                             <div className="grid grid-cols-2 md:grid-cols-1 gap-2 md:gap-3">
@@ -873,7 +947,7 @@ const Vehicles = () => {
                       {/* footer */}
                       <div className="pt-4 border-t border-border/50 grid grid-cols-2 gap-4">
                         <div>
-                          <span className="block font-mono-tactical text-[8px] text-dim uppercase mb-1">
+                          <span className="block font-mono-tactical text-[8px] text-muted-foreground uppercase mb-1">
                             Deployment Date:
                           </span>
                           <span className="font-bebas text-xl md:text-2xl text-foreground tracking-wider">
@@ -881,7 +955,7 @@ const Vehicles = () => {
                           </span>
                         </div>
                         <div className="min-w-0">
-                          <span className="block font-mono-tactical text-[8px] text-dim uppercase mb-1">
+                          <span className="block font-mono-tactical text-[8px] text-muted-foreground uppercase mb-1">
                             Operational Area:
                           </span>
                           <span className="font-bebas text-xl md:text-2xl text-primary tracking-wider block leading-tight">

@@ -35,6 +35,9 @@ export default defineConfig(({ mode }) => ({
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
           motion: ['framer-motion'],
+          helmet: ['react-helmet-async'],
+          query: ['@tanstack/react-query'],
+          icons: ['lucide-react'],
         },
       },
     },

@@ -24,7 +24,7 @@ const CopyBtn = ({ value, label }: { value: string; label?: string }) => {
     );
   }
   return (
-    <button onClick={copy} className="shrink-0 text-muted-foreground hover:text-primary transition-colors p-1">
+    <button onClick={copy} aria-label={t('Скопіювати', 'Copy')} className="shrink-0 text-muted-foreground hover:text-primary transition-colors p-1">
       {ok ? <Check size={14} className="text-primary" /> : <Copy size={14} />}
     </button>
   );
@@ -113,7 +113,7 @@ const Contacts = () => {
             <span className="font-mono-tactical text-[9px] text-muted-foreground mb-2 block tracking-widest">
               {t('ГОЛОВНА', 'HOME')} / <span className="text-primary">{t('КОНТАКТИ', 'CONTACTS')}</span>
             </span>
-            <h1 className="font-bebas text-[clamp(44px,10vw,80px)] leading-[0.85] mb-3">
+            <h1 className="font-bebas text-[clamp(44px,10vw,80px)] leading-[1] mb-3">
               <span className="text-foreground">{t("ЗВ'ЯЗОК ", 'GET IN ')}</span>
               <span className="text-primary">{t('З НАМИ', 'TOUCH')}</span>
             </h1>
@@ -385,7 +385,7 @@ const Contacts = () => {
                 </form>
               </div>
 
-              <div className="border border-border overflow-hidden min-h-[400px] grayscale contrast-[1.2] brightness-[0.4] hover:grayscale-0 hover:brightness-100 transition-all duration-700">
+              <div className="border border-border overflow-hidden min-h-[400px] grayscale contrast-[1.2] brightness-[0.46] hover:grayscale-0 hover:brightness-100 transition-all duration-700">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d170563.5!2d30.5!3d46.48!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40c631e3b!2sOdesa!5e0!3m2!1sen!2sua!4v1"
                   width="100%" height="100%" style={{ border: 0, minHeight: '400px' }}
@@ -410,7 +410,7 @@ const Contacts = () => {
                 <InfoRow label="ЄДРПОУ" value="45193047" copyable />
                 <InfoRow label={t('СТАТУС', 'STATUS')} value={t('ЗАРЕЄСТРОВАНО · 16.10.2023', 'REGISTERED · 16.10.2023')} />
                 <InfoRow label={t('КЕРІВНИК', 'DIRECTOR')} value="Велика Зоя Віталіївна" />
-                <InfoRow label={t('АДРЕСА', 'ADDRESS')} value={t('м. Одеса, вул. Пироговська', 'Odesa, Pyrohovska str.')} />
+                <InfoRow label={t('АДРЕСА', 'ADDRESS')} value={t('65044, Україна, Одеська обл., м. Одеса, вул. Пироговська, буд. 3', '65044, Ukraine, Odesa region, Odesa, Pyrohovska str., 3')} />
                 <InfoRow label={t('ТЕЛЕФОН', 'PHONE')} value="+380662873843" copyable />
               </div>
             </div>
